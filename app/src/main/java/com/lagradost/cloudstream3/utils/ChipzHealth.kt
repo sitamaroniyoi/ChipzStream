@@ -28,7 +28,7 @@ object ChipzHealth {
                 for (api in APIHolder.apis.toList()) {
                     if (api.name !in curated) continue
                     val ok = try {
-                        val result = withTimeoutOrNull(20_000) { api.search("a") }
+                        val result = withTimeoutOrNull(20_000) { api.search("the") }
                         !result.isNullOrEmpty()
                     } catch (_: Throwable) {
                         false
@@ -36,7 +36,7 @@ object ChipzHealth {
                     val failKey = "chipz_health_fail_${api.name}"
                     val fails = if (ok) 0 else (activity.getKey<Int>(failKey) ?: 0) + 1
                     activity.setKey(failKey, fails)
-                    if (fails >= 2) disabled.add(api.name)
+                    if (fails >= 3) disabled.add(api.name)
                 }
                 if (disabled.isNotEmpty()) {
                     APIHolder.apis = APIHolder.apis.filter { it.name !in disabled }

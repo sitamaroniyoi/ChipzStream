@@ -28,13 +28,14 @@ object ChipzSeed {
 
     fun seed(context: Context) {
         try {
-            // Always merge the full repository list, also for existing installs
-            val existing = context.getKey<Array<RepositoryData>>("PREBUILT_REPOSITORIES")
-                ?: emptyArray()
-            val merged = (existing.toList() + allRepositories.toList())
-                .distinctBy { it.url }
-            if (merged.size != existing.size) {
+            // Merge the repository list once; afterwards user deletions stick
+            if (context.getKey<Boolean>("chipz_repos_v2") != true) {
+                val existing = context.getKey<Array<RepositoryData>>("PREBUILT_REPOSITORIES")
+                    ?: emptyArray()
+                val merged = (existing.toList() + allRepositories.toList())
+                    .distinctBy { it.url }
                 context.setKey("PREBUILT_REPOSITORIES", merged.toTypedArray())
+                context.setKey("chipz_repos_v2", true)
             }
             if (context.getKey<Boolean>(SEEDED_KEY) == true) return
             DataStoreHelper.accounts = arrayOf(
@@ -112,21 +113,38 @@ object ChipzSeed {
                 val json = org.json.JSONObject(text)
                 val active = json.optJSONArray("active") ?: return@launch
                 val installed = PluginManager.getPluginsOnline().map { it.internalName }.toSet()
+                // Respect user deletions: only auto-install providers never seen before.
+                // On first sync after this update, everything currently active counts as
+                // seen, so providers the user already deleted stay deleted.
+                val seen = activity.getKey<Array<String>>("chipz_seen_providers")?.toSet()
+                if (seen == null) {
+                    val activeNames = (0 until active.length())
+                        .map { active.getJSONObject(it).optString("name") }
+                    activity.setKey(
+                        "chipz_seen_providers",
+                        (installed + activeNames).toTypedArray()
+                    )
+                    return@launch
+                }
+                val newSeen = seen.toMutableSet()
                 for (i in 0 until active.length()) {
                     val item = active.getJSONObject(i)
                     val name = item.optString("name")
                     val repoUrl = item.optString("repositoryUrl")
                     if (name.isEmpty() || repoUrl.isEmpty() || name in installed) continue
+                    if (name in seen) continue // user deleted it, do not reinstall
                     val plugins = RepositoryManager.getRepoPlugins(
                         RepositoryData(repoUrl, repoUrl)
                     ) ?: continue
                     val plugin = plugins.firstOrNull { it.plugin.internalName == name }?.plugin
                         ?: continue
-                    PluginManager.downloadPlugin(
+                    val ok = PluginManager.downloadPlugin(
                         activity, plugin.url, plugin.fileHash,
                         plugin.internalName, repoUrl, true
                     )
+                    if (ok) newSeen.add(name)
                 }
+                activity.setKey("chipz_seen_providers", newSeen.toTypedArray())
                 val disabled = json.optJSONArray("disabled")
                 if (disabled != null && disabled.length() > 0) {
                     val names = (0 until disabled.length()).map { disabled.optString(it) }.toSet()
@@ -144,9 +162,12 @@ object ChipzSeed {
         val ctx = context ?: return
         try {
             val isYtta = accountName == YTTA
-            val types = familyMediaTypes()
+            val prefs = PreferenceManager.getDefaultSharedPreferences(ctx)
+            val types = (prefs.getStringSet("prefer_media_type_key_2", null)
+                ?: familyMediaTypes()).toMutableSet()
             if (isYtta) types.add(TvType.NSFW.ordinal.toString())
-            PreferenceManager.getDefaultSharedPreferences(ctx).edit()
+            else types.remove(TvType.NSFW.ordinal.toString())
+            prefs.edit()
                 .putBoolean("enable_nsfw_on_providers_key", isYtta)
                 .putStringSet("prefer_media_type_key_2", types)
                 .apply()
