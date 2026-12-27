@@ -1,0 +1,21 @@
+name: Provider Health Check
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 0 * * 1'
+permissions:
+  contents: write
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check curated providers
+        run: python3 .github/scripts/provider_health.py
+      - name: Commit health report
+        run: |
+          git config user.name "ChipzStream Health"
+          git config user.email "health@chipzstream.local"
+          git add provider-health.json
+          git diff --cached --quiet || git commit -m "Provider health report $(date -u +%F)"
+          git push
