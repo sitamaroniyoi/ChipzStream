@@ -35,18 +35,18 @@ jobs:
           if [ -n "$KEYSTORE_BASE64" ]; then
             echo "$KEYSTORE_BASE64" | base64 -d > /tmp/chipz.keystore
             BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
-            $BT/apksigner sign --ks /tmp/chipz.keystore --ks-pass pass:$KEYSTORE_PASSWORD --ks-key-alias $KEY_ALIAS --key-pass pass:$KEY_PASSWORD --out ChipzStream-1.4.2.apk "$APK"
-            $BT/apksigner verify ChipzStream-1.4.2.apk
+            $BT/apksigner sign --ks /tmp/chipz.keystore --ks-pass pass:$KEYSTORE_PASSWORD --ks-key-alias $KEY_ALIAS --key-pass pass:$KEY_PASSWORD --out ChipzStream-1.4.3.apk "$APK"
+            $BT/apksigner verify ChipzStream-1.4.3.apk
           else
-            cp "$APK" ChipzStream-1.4.2-unsigned.apk
+            cp "$APK" ChipzStream-1.4.3-unsigned.apk
           fi
       - uses: actions/upload-artifact@v4
         with:
           name: ChipzStream-APK
-          path: ChipzStream-1.4.2*.apk
+          path: ChipzStream-1.4.3*.apk
       - name: Publish release
         if: github.ref == 'refs/heads/master'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release create v1.4.2 ChipzStream-1.4.2.apk --title "ChipzStream 1.4.2" --notes "ChipzStream 1.4.2" || gh release upload v1.4.2 ChipzStream-1.4.2.apk --clobber
+          gh release create v1.4.3 ChipzStream-1.4.3.apk --title "ChipzStream 1.4.3" --notes "ChipzStream 1.4.3" || gh release upload v1.4.3 ChipzStream-1.4.3.apk --clobber
