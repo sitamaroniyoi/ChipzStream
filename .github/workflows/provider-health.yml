@@ -18,4 +18,5 @@ jobs:
           git config user.email "health@chipzstream.local"
           git add provider-health.json chipz-providers.json
           git diff --cached --quiet || git commit -m "Provider health report $(date -u +%F)"
+          git pull --rebase origin master
           git push
