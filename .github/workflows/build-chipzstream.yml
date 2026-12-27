@@ -26,12 +26,12 @@ jobs:
           if [ -n "$KEYSTORE_BASE64" ]; then
             echo "$KEYSTORE_BASE64" | base64 -d > /tmp/chipz.keystore
             BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
-            $BT/apksigner sign --ks /tmp/chipz.keystore --ks-pass pass:$KEYSTORE_PASSWORD --ks-key-alias $KEY_ALIAS --key-pass pass:$KEY_PASSWORD --out ChipzStream-1.1.0.apk "$APK"
-            $BT/apksigner verify ChipzStream-1.1.0.apk
+            $BT/apksigner sign --ks /tmp/chipz.keystore --ks-pass pass:$KEYSTORE_PASSWORD --ks-key-alias $KEY_ALIAS --key-pass pass:$KEY_PASSWORD --out ChipzStream-1.2.0.apk "$APK"
+            $BT/apksigner verify ChipzStream-1.2.0.apk
           else
-            cp "$APK" ChipzStream-1.1.0-unsigned.apk
+            cp "$APK" ChipzStream-1.2.0-unsigned.apk
           fi
       - uses: actions/upload-artifact@v4
         with:
           name: ChipzStream-APK
-          path: ChipzStream-1.1.0*.apk
+          path: ChipzStream-1.2.0*.apk

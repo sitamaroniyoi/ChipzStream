@@ -1,8 +1,14 @@
 package com.lagradost.cloudstream3.utils
 
+import android.app.Activity
 import android.content.Context
 import androidx.preference.PreferenceManager
 import com.lagradost.cloudstream3.TvType
+import com.lagradost.cloudstream3.plugins.PluginManager
+import com.lagradost.cloudstream3.plugins.RepositoryManager
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import com.lagradost.cloudstream3.ui.settings.extensions.RepositoryData
 import com.lagradost.cloudstream3.utils.DataStore.getKey
 import com.lagradost.cloudstream3.utils.DataStore.setKey
@@ -34,6 +40,10 @@ object ChipzSeed {
                 .putBoolean("auto_download_plugins_key2", false)
                 .putBoolean("enable_nsfw_on_providers_key", false)
                 .putStringSet("prefer_media_type_key_2", familyMediaTypes())
+                .putBoolean("show_trailers_key", false)
+                .putBoolean("preview_seekbar_key", false)
+                .putBoolean("tv_layout_clock_key", true)
+                .putBoolean("compressor_enabled_key", true)
                 .apply()
             context.setKey(SEEDED_KEY, true)
         } catch (_: Throwable) {
@@ -44,6 +54,44 @@ object ChipzSeed {
         TvType.entries.filter {
             it !in setOf(TvType.NSFW, TvType.Torrent, TvType.AudioBook, TvType.Podcast, TvType.Music, TvType.Audio)
         }.map { it.ordinal.toString() }.toMutableSet()
+
+    private val defaultPlugins = listOf(
+        "https://cloudstream.zvlz.my.id/builds/repo.json" to
+            listOf("Idlix", "Otakudesu", "Samehadaku", "IPTV"),
+        "https://raw.githubusercontent.com/TeKuma25/IndoStream/builds/repo.json" to
+            listOf("Ngefilm", "Dubbindo", "IndoTV", "Nekopoi"),
+        "https://raw.githubusercontent.com/phisher98/CXXX/builds/CXXX.json" to
+            listOf("MissAV", "SuperJav", "FullPorner", "Hanime"),
+    )
+
+    /** Install the curated extension set once; retries on later launches if offline. */
+    fun installDefaults(activity: Activity) {
+        if (activity.getKey<Boolean>("chipz_plugins_v1") == true) return
+        CoroutineScope(Dispatchers.IO).launch {
+            try {
+                val installed = PluginManager.getPluginsOnline().map { it.internalName }.toSet()
+                var allDone = true
+                for ((repoUrl, names) in defaultPlugins) {
+                    val wanted = names.filter { it !in installed }
+                    if (wanted.isEmpty()) continue
+                    val plugins = RepositoryManager.getRepoPlugins(
+                        RepositoryData(repoUrl, repoUrl)
+                    ) ?: run { allDone = false; continue }
+                    for (name in wanted) {
+                        val plugin = plugins.firstOrNull { it.plugin.internalName == name }?.plugin
+                        if (plugin == null) { allDone = false; continue }
+                        val ok = PluginManager.downloadPlugin(
+                            activity, plugin.url, plugin.fileHash,
+                            plugin.internalName, repoUrl, true
+                        )
+                        if (!ok) allDone = false
+                    }
+                }
+                if (allDone) activity.setKey("chipz_plugins_v1", true)
+            } catch (_: Throwable) {
+            }
+        }
+    }
 
     /** NSFW follows the profile: on inside YTTA only, off everywhere else. */
     fun applyProfile(context: Context?, accountName: String) {
