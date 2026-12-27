@@ -18,8 +18,24 @@ object ChipzSeed {
     private const val SEEDED_KEY = "chipz_seeded_v1"
     const val YTTA = "YTTA"
 
+    private val allRepositories = arrayOf(
+        RepositoryData("zvlzPlay", "https://cloudstream.zvlz.my.id/builds/repo.json"),
+        RepositoryData("IndoStream", "https://raw.githubusercontent.com/TeKuma25/IndoStream/builds/repo.json"),
+        RepositoryData("CXXX", "https://raw.githubusercontent.com/phisher98/CXXX/builds/CXXX.json"),
+        RepositoryData("ChipzProviders", "https://raw.githubusercontent.com/sitamaroniyoi/ChipzProviders/main/repo.json"),
+        RepositoryData("Phisher Repo", "https://raw.githubusercontent.com/phisher98/cloudstream-extensions-phisher/builds/repo.json"),
+    )
+
     fun seed(context: Context) {
         try {
+            // Always merge the full repository list, also for existing installs
+            val existing = context.getKey<Array<RepositoryData>>("PREBUILT_REPOSITORIES")
+                ?: emptyArray()
+            val merged = (existing.toList() + allRepositories.toList())
+                .distinctBy { it.url }
+            if (merged.size != existing.size) {
+                context.setKey("PREBUILT_REPOSITORIES", merged.toTypedArray())
+            }
             if (context.getKey<Boolean>(SEEDED_KEY) == true) return
             DataStoreHelper.accounts = arrayOf(
                 DataStoreHelper.Account(keyIndex = 0, name = "Keluarga", defaultImageIndex = 0),
@@ -27,14 +43,7 @@ object ChipzSeed {
                 DataStoreHelper.Account(keyIndex = 2, name = YTTA, defaultImageIndex = 2),
             )
             DataStoreHelper.selectedKeyIndex = 0
-            context.setKey(
-                "PREBUILT_REPOSITORIES",
-                arrayOf(
-                    RepositoryData("zvlzPlay", "https://cloudstream.zvlz.my.id/builds/repo.json"),
-                    RepositoryData("IndoStream", "https://raw.githubusercontent.com/TeKuma25/IndoStream/builds/repo.json"),
-                    RepositoryData("CXXX", "https://raw.githubusercontent.com/phisher98/CXXX/builds/CXXX.json"),
-                )
-            )
+            context.setKey("PREBUILT_REPOSITORIES", allRepositories)
             val prefs = PreferenceManager.getDefaultSharedPreferences(context)
             prefs.edit()
                 .putBoolean("auto_download_plugins_key2", false)
