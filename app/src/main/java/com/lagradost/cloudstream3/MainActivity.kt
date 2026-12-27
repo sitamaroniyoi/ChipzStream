@@ -1390,6 +1390,7 @@ class MainActivity : AppCompatActivity(), ColorPickerDialogListener, BiometricCa
                     }
                     ChipzSeed.installDefaults(this@MainActivity)
                     ChipzHealth.check(this@MainActivity)
+                    ChipzSeed.syncRemote(this@MainActivity)
 
                     //Automatically download not existing plugins, using mode specified.
                     /*val autoDownloadPlugin = AutoDownloadMode.getEnum(

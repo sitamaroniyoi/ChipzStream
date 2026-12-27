@@ -1,0 +1,77 @@
+{
+  "active": [
+    {
+      "category": "film",
+      "name": "Idlix",
+      "repositoryUrl": "https://cloudstream.zvlz.my.id/builds/repo.json"
+    },
+    {
+      "category": "film",
+      "name": "Ngefilm",
+      "repositoryUrl": "https://raw.githubusercontent.com/TeKuma25/IndoStream/builds/repo.json"
+    },
+    {
+      "category": "anime",
+      "name": "Otakudesu",
+      "repositoryUrl": "https://cloudstream.zvlz.my.id/builds/repo.json"
+    },
+    {
+      "category": "anime",
+      "name": "Samehadaku",
+      "repositoryUrl": "https://cloudstream.zvlz.my.id/builds/repo.json"
+    },
+    {
+      "category": "dub",
+      "name": "Dubbindo",
+      "repositoryUrl": "https://raw.githubusercontent.com/TeKuma25/IndoStream/builds/repo.json"
+    },
+    {
+      "category": "live",
+      "name": "IndoTV",
+      "repositoryUrl": "https://raw.githubusercontent.com/TeKuma25/IndoStream/builds/repo.json"
+    },
+    {
+      "category": "live",
+      "name": "IPTV",
+      "repositoryUrl": "https://cloudstream.zvlz.my.id/builds/repo.json"
+    },
+    {
+      "category": "jav",
+      "name": "MissAV",
+      "repositoryUrl": "https://raw.githubusercontent.com/phisher98/CXXX/builds/CXXX.json"
+    },
+    {
+      "category": "jav",
+      "name": "SuperJav",
+      "repositoryUrl": "https://raw.githubusercontent.com/phisher98/CXXX/builds/CXXX.json"
+    },
+    {
+      "category": "western",
+      "name": "FullPorner",
+      "repositoryUrl": "https://raw.githubusercontent.com/phisher98/CXXX/builds/CXXX.json"
+    },
+    {
+      "category": "western",
+      "name": "AllPornStream",
+      "repositoryUrl": "https://raw.githubusercontent.com/phisher98/CXXX/builds/CXXX.json"
+    },
+    {
+      "category": "hentai",
+      "name": "Hanime",
+      "repositoryUrl": "https://raw.githubusercontent.com/phisher98/CXXX/builds/CXXX.json"
+    },
+    {
+      "category": "hentai",
+      "name": "HentaiHaven",
+      "repositoryUrl": "https://raw.githubusercontent.com/phisher98/CXXX/builds/CXXX.json"
+    }
+  ],
+  "disabled": [
+    "LayarKaca",
+    "Dutamovie",
+    "Kuramanime",
+    "Anoboy",
+    "Nekopoi"
+  ],
+  "updated_at": "2026-12-27T02:20:40.854662+00:00"
+}

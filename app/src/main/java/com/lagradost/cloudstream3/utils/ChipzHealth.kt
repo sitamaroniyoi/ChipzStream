@@ -17,7 +17,7 @@ object ChipzHealth {
         "Idlix", "Otakudesu", "Samehadaku", "Ngefilm", "Dubbindo", "IPTV",
         "IndoTV", "MissAV", "SuperJav", "FullPorner", "Hanime", "Nekopoi"
     )
-    private const val WEEK_MS = 7L * 24 * 60 * 60 * 1000
+    private const val WEEK_MS = 24L * 60 * 60 * 1000
 
     fun check(activity: Activity) {
         val last = activity.getKey<Long>("chipz_health_last") ?: 0L

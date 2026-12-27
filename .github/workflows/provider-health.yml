@@ -2,7 +2,7 @@ name: Provider Health Check
 on:
   workflow_dispatch:
   schedule:
-    - cron: '0 0 * * 1'
+    - cron: '0 0 * * *'
 permissions:
   contents: write
 jobs:
@@ -16,6 +16,6 @@ jobs:
         run: |
           git config user.name "ChipzStream Health"
           git config user.email "health@chipzstream.local"
-          git add provider-health.json
+          git add provider-health.json chipz-providers.json
           git diff --cached --quiet || git commit -m "Provider health report $(date -u +%F)"
           git push

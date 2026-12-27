@@ -93,6 +93,43 @@ object ChipzSeed {
         }
     }
 
+    /** Sync active provider list from the ChipzStream repo (updated daily by workflow). */
+    fun syncRemote(activity: Activity) {
+        CoroutineScope(Dispatchers.IO).launch {
+            try {
+                val text = java.net.URL(
+                    "https://raw.githubusercontent.com/sitamaroniyoi/ChipzStream/master/chipz-providers.json"
+                ).readText()
+                val json = org.json.JSONObject(text)
+                val active = json.optJSONArray("active") ?: return@launch
+                val installed = PluginManager.getPluginsOnline().map { it.internalName }.toSet()
+                for (i in 0 until active.length()) {
+                    val item = active.getJSONObject(i)
+                    val name = item.optString("name")
+                    val repoUrl = item.optString("repositoryUrl")
+                    if (name.isEmpty() || repoUrl.isEmpty() || name in installed) continue
+                    val plugins = RepositoryManager.getRepoPlugins(
+                        RepositoryData(repoUrl, repoUrl)
+                    ) ?: continue
+                    val plugin = plugins.firstOrNull { it.plugin.internalName == name }?.plugin
+                        ?: continue
+                    PluginManager.downloadPlugin(
+                        activity, plugin.url, plugin.fileHash,
+                        plugin.internalName, repoUrl, true
+                    )
+                }
+                val disabled = json.optJSONArray("disabled")
+                if (disabled != null && disabled.length() > 0) {
+                    val names = (0 until disabled.length()).map { disabled.optString(it) }.toSet()
+                    com.lagradost.cloudstream3.APIHolder.apis =
+                        com.lagradost.cloudstream3.APIHolder.apis.filter { it.name !in names }
+                    com.lagradost.cloudstream3.APIHolder.apiMap = null
+                }
+            } catch (_: Throwable) {
+            }
+        }
+    }
+
     /** NSFW follows the profile: on inside YTTA only, off everywhere else. */
     fun applyProfile(context: Context?, accountName: String) {
         val ctx = context ?: return

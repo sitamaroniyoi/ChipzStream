@@ -1,69 +1,113 @@
 {
-  "checked_at": "2026-12-27T02:08:47.622337+00:00",
-  "errors": {
-    "CXXX": "HTTP Error 503: Backend.max_conn reached",
-    "IndoStream": "HTTP Error 503: Backend.max_conn reached"
-  },
+  "checked_at": "2026-12-27T02:20:40.854662+00:00",
   "providers": {
+    "AllPornStream": {
+      "repository": "CXXX",
+      "repositoryUrl": "https://raw.githubusercontent.com/phisher98/CXXX/builds/CXXX.json",
+      "status": 1,
+      "version": 7
+    },
+    "Anoboy": {
+      "repository": "IndoStream",
+      "repositoryUrl": "https://raw.githubusercontent.com/TeKuma25/IndoStream/builds/repo.json",
+      "status": 1,
+      "version": 7
+    },
     "Dubbindo": {
-      "repository": null,
-      "status": 0,
-      "version": null
+      "repository": "IndoStream",
+      "repositoryUrl": "https://raw.githubusercontent.com/TeKuma25/IndoStream/builds/repo.json",
+      "status": 1,
+      "version": 5
+    },
+    "Dutamovie": {
+      "repository": "IndoStream",
+      "repositoryUrl": "https://raw.githubusercontent.com/TeKuma25/IndoStream/builds/repo.json",
+      "status": 1,
+      "version": 10
     },
     "FullPorner": {
-      "repository": null,
-      "status": 0,
-      "version": null
+      "repository": "CXXX",
+      "repositoryUrl": "https://raw.githubusercontent.com/phisher98/CXXX/builds/CXXX.json",
+      "status": 1,
+      "version": 2
     },
     "Hanime": {
-      "repository": null,
-      "status": 0,
-      "version": null
+      "repository": "CXXX",
+      "repositoryUrl": "https://raw.githubusercontent.com/phisher98/CXXX/builds/CXXX.json",
+      "status": 1,
+      "version": 9
+    },
+    "HentaiHaven": {
+      "repository": "CXXX",
+      "repositoryUrl": "https://raw.githubusercontent.com/phisher98/CXXX/builds/CXXX.json",
+      "status": 1,
+      "version": 7
     },
     "IPTV": {
       "repository": "zvlzPlay",
+      "repositoryUrl": "https://cloudstream.zvlz.my.id/builds/repo.json",
       "status": 3,
       "version": 3
     },
     "Idlix": {
       "repository": "zvlzPlay",
+      "repositoryUrl": "https://cloudstream.zvlz.my.id/builds/repo.json",
       "status": 1,
       "version": 22
     },
     "IndoTV": {
-      "repository": null,
-      "status": 0,
-      "version": null
+      "repository": "IndoStream",
+      "repositoryUrl": "https://raw.githubusercontent.com/TeKuma25/IndoStream/builds/repo.json",
+      "status": 1,
+      "version": 10
+    },
+    "Kuramanime": {
+      "repository": "zvlzPlay",
+      "repositoryUrl": "https://cloudstream.zvlz.my.id/builds/repo.json",
+      "status": 1,
+      "version": 12
+    },
+    "LayarKaca": {
+      "repository": "zvlzPlay",
+      "repositoryUrl": "https://cloudstream.zvlz.my.id/builds/repo.json",
+      "status": 3,
+      "version": 8
     },
     "MissAV": {
-      "repository": null,
-      "status": 0,
-      "version": null
+      "repository": "CXXX",
+      "repositoryUrl": "https://raw.githubusercontent.com/phisher98/CXXX/builds/CXXX.json",
+      "status": 1,
+      "version": 11
     },
     "Nekopoi": {
-      "repository": null,
-      "status": 0,
-      "version": null
+      "repository": "IndoStream",
+      "repositoryUrl": "https://raw.githubusercontent.com/TeKuma25/IndoStream/builds/repo.json",
+      "status": 1,
+      "version": 16
     },
     "Ngefilm": {
-      "repository": null,
-      "status": 0,
-      "version": null
+      "repository": "IndoStream",
+      "repositoryUrl": "https://raw.githubusercontent.com/TeKuma25/IndoStream/builds/repo.json",
+      "status": 1,
+      "version": 4
     },
     "Otakudesu": {
       "repository": "zvlzPlay",
+      "repositoryUrl": "https://cloudstream.zvlz.my.id/builds/repo.json",
       "status": 1,
       "version": 7
     },
     "Samehadaku": {
       "repository": "zvlzPlay",
+      "repositoryUrl": "https://cloudstream.zvlz.my.id/builds/repo.json",
       "status": 1,
       "version": 13
     },
     "SuperJav": {
-      "repository": null,
-      "status": 0,
-      "version": null
+      "repository": "CXXX",
+      "repositoryUrl": "https://raw.githubusercontent.com/phisher98/CXXX/builds/CXXX.json",
+      "status": 1,
+      "version": 7
     }
   }
 }
