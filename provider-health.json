@@ -1,0 +1,69 @@
+{
+  "checked_at": "2026-12-27T02:08:47.622337+00:00",
+  "errors": {
+    "CXXX": "HTTP Error 503: Backend.max_conn reached",
+    "IndoStream": "HTTP Error 503: Backend.max_conn reached"
+  },
+  "providers": {
+    "Dubbindo": {
+      "repository": null,
+      "status": 0,
+      "version": null
+    },
+    "FullPorner": {
+      "repository": null,
+      "status": 0,
+      "version": null
+    },
+    "Hanime": {
+      "repository": null,
+      "status": 0,
+      "version": null
+    },
+    "IPTV": {
+      "repository": "zvlzPlay",
+      "status": 3,
+      "version": 3
+    },
+    "Idlix": {
+      "repository": "zvlzPlay",
+      "status": 1,
+      "version": 22
+    },
+    "IndoTV": {
+      "repository": null,
+      "status": 0,
+      "version": null
+    },
+    "MissAV": {
+      "repository": null,
+      "status": 0,
+      "version": null
+    },
+    "Nekopoi": {
+      "repository": null,
+      "status": 0,
+      "version": null
+    },
+    "Ngefilm": {
+      "repository": null,
+      "status": 0,
+      "version": null
+    },
+    "Otakudesu": {
+      "repository": "zvlzPlay",
+      "status": 1,
+      "version": 7
+    },
+    "Samehadaku": {
+      "repository": "zvlzPlay",
+      "status": 1,
+      "version": 13
+    },
+    "SuperJav": {
+      "repository": null,
+      "status": 0,
+      "version": null
+    }
+  }
+}
