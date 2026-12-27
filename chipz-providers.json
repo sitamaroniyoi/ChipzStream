@@ -2,23 +2,23 @@
   "active": [
     {
       "category": "film",
+      "name": "Dutamovie",
+      "repositoryUrl": "https://raw.githubusercontent.com/TeKuma25/IndoStream/builds/repo.json"
+    },
+    {
+      "category": "film",
       "name": "Idlix",
       "repositoryUrl": "https://cloudstream.zvlz.my.id/builds/repo.json"
     },
     {
-      "category": "film",
-      "name": "Ngefilm",
+      "category": "anime",
+      "name": "Kuramanime",
+      "repositoryUrl": "https://cloudstream.zvlz.my.id/builds/repo.json"
+    },
+    {
+      "category": "anime",
+      "name": "Anoboy",
       "repositoryUrl": "https://raw.githubusercontent.com/TeKuma25/IndoStream/builds/repo.json"
-    },
-    {
-      "category": "anime",
-      "name": "Otakudesu",
-      "repositoryUrl": "https://cloudstream.zvlz.my.id/builds/repo.json"
-    },
-    {
-      "category": "anime",
-      "name": "Samehadaku",
-      "repositoryUrl": "https://cloudstream.zvlz.my.id/builds/repo.json"
     },
     {
       "category": "dub",
@@ -57,21 +57,22 @@
     },
     {
       "category": "hentai",
-      "name": "Hanime",
+      "name": "HentaiHaven",
       "repositoryUrl": "https://raw.githubusercontent.com/phisher98/CXXX/builds/CXXX.json"
     },
     {
       "category": "hentai",
-      "name": "HentaiHaven",
-      "repositoryUrl": "https://raw.githubusercontent.com/phisher98/CXXX/builds/CXXX.json"
+      "name": "Nekopoi",
+      "repositoryUrl": "https://raw.githubusercontent.com/TeKuma25/IndoStream/builds/repo.json"
     }
   ],
   "disabled": [
+    "Ngefilm",
     "LayarKaca",
-    "Dutamovie",
-    "Kuramanime",
-    "Anoboy",
-    "Nekopoi"
+    "Otakudesu",
+    "Samehadaku",
+    "JAVPoint",
+    "Hanime"
   ],
-  "updated_at": "2026-12-27T02:21:35.262911+00:00"
+  "updated_at": "2026-12-27T04:31:16.984126+00:00"
 }
