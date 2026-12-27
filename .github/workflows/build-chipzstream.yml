@@ -3,6 +3,10 @@ on:
   workflow_dispatch:
   push:
     branches: [ master ]
+    paths-ignore:
+      - '.github/scripts/**'
+      - 'provider-health.json'
+      - 'chipz-providers.json'
 permissions:
   contents: write
 jobs:
