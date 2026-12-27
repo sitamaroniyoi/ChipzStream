@@ -206,6 +206,7 @@ object DataStoreHelper {
     fun setAccount(account: Account, showToast : Boolean = true) {
         val homepage = currentHomePage
         selectedKeyIndex = account.keyIndex
+        ChipzSeed.applyProfile(context, account.name)
         AccountManager.updateAccountIds()
         if(showToast) {
             showToast(context?.getString(R.string.logged_account, account.name) ?: account.name)
