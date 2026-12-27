@@ -40,7 +40,7 @@ object ChipzHealth {
                 }
                 if (disabled.isNotEmpty()) {
                     APIHolder.apis = APIHolder.apis.filter { it.name !in disabled }
-                    APIHolder.initMap(true)
+                    APIHolder.apiMap = null
                     withContext(Dispatchers.Main) {
                         Toast.makeText(
                             activity,
