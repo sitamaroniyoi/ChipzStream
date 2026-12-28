@@ -34,45 +34,13 @@
       "category": "live",
       "name": "IPTV",
       "repositoryUrl": "https://cloudstream.zvlz.my.id/builds/repo.json"
-    },
-    {
-      "category": "jav",
-      "name": "MissAV",
-      "repositoryUrl": "https://raw.githubusercontent.com/phisher98/CXXX/builds/CXXX.json"
-    },
-    {
-      "category": "jav",
-      "name": "SuperJav",
-      "repositoryUrl": "https://raw.githubusercontent.com/phisher98/CXXX/builds/CXXX.json"
-    },
-    {
-      "category": "western",
-      "name": "FullPorner",
-      "repositoryUrl": "https://raw.githubusercontent.com/phisher98/CXXX/builds/CXXX.json"
-    },
-    {
-      "category": "western",
-      "name": "AllPornStream",
-      "repositoryUrl": "https://raw.githubusercontent.com/phisher98/CXXX/builds/CXXX.json"
-    },
-    {
-      "category": "hentai",
-      "name": "HentaiHaven",
-      "repositoryUrl": "https://raw.githubusercontent.com/phisher98/CXXX/builds/CXXX.json"
-    },
-    {
-      "category": "hentai",
-      "name": "Nekopoi",
-      "repositoryUrl": "https://raw.githubusercontent.com/TeKuma25/IndoStream/builds/repo.json"
     }
   ],
   "disabled": [
     "Ngefilm",
     "LayarKaca",
     "Otakudesu",
-    "Samehadaku",
-    "JAVPoint",
-    "Hanime"
+    "Samehadaku"
   ],
-  "updated_at": "2026-12-28T05:38:32.340837+00:00"
+  "updated_at": "2026-12-28T10:43:51.212803+00:00"
 }

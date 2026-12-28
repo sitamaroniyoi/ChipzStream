@@ -1,12 +1,6 @@
 {
-  "checked_at": "2026-12-28T05:38:32.340837+00:00",
+  "checked_at": "2026-12-28T10:43:51.212803+00:00",
   "providers": {
-    "AllPornStream": {
-      "repository": "CXXX",
-      "repositoryUrl": "https://raw.githubusercontent.com/phisher98/CXXX/builds/CXXX.json",
-      "status": 1,
-      "version": 7
-    },
     "Anoboy": {
       "repository": "IndoStream",
       "repositoryUrl": "https://raw.githubusercontent.com/TeKuma25/IndoStream/builds/repo.json",
@@ -26,28 +20,6 @@
       "repositoryUrl": "https://raw.githubusercontent.com/TeKuma25/IndoStream/builds/repo.json",
       "status": 1,
       "version": 10
-    },
-    "FullPorner": {
-      "probe": "ok",
-      "repository": "CXXX",
-      "repositoryUrl": "https://raw.githubusercontent.com/phisher98/CXXX/builds/CXXX.json",
-      "site": "https://fullporner.com",
-      "status": 1,
-      "version": 2
-    },
-    "Hanime": {
-      "probe": "blocked",
-      "repository": "CXXX",
-      "repositoryUrl": "https://raw.githubusercontent.com/phisher98/CXXX/builds/CXXX.json",
-      "site": "https://hanime.tv",
-      "status": 1,
-      "version": 9
-    },
-    "HentaiHaven": {
-      "repository": "CXXX",
-      "repositoryUrl": "https://raw.githubusercontent.com/phisher98/CXXX/builds/CXXX.json",
-      "status": 1,
-      "version": 7
     },
     "IPTV": {
       "repository": "zvlzPlay",
@@ -69,14 +41,6 @@
       "status": 1,
       "version": 10
     },
-    "JAVPoint": {
-      "probe": "down",
-      "repository": "CXXX",
-      "repositoryUrl": "https://raw.githubusercontent.com/phisher98/CXXX/builds/CXXX.json",
-      "site": "https://javpoint.com",
-      "status": 1,
-      "version": 14
-    },
     "Kuramanime": {
       "repository": "zvlzPlay",
       "repositoryUrl": "https://cloudstream.zvlz.my.id/builds/repo.json",
@@ -88,22 +52,6 @@
       "repositoryUrl": "https://cloudstream.zvlz.my.id/builds/repo.json",
       "status": 3,
       "version": 8
-    },
-    "MissAV": {
-      "probe": "ok",
-      "repository": "CXXX",
-      "repositoryUrl": "https://raw.githubusercontent.com/phisher98/CXXX/builds/CXXX.json",
-      "site": "https://missav.ws",
-      "status": 1,
-      "version": 11
-    },
-    "Nekopoi": {
-      "probe": "ok",
-      "repository": "IndoStream",
-      "repositoryUrl": "https://raw.githubusercontent.com/TeKuma25/IndoStream/builds/repo.json",
-      "site": "https://nekopoi.care",
-      "status": 1,
-      "version": 16
     },
     "Ngefilm": {
       "probe": "down",
@@ -128,14 +76,6 @@
       "site": "https://samehadaku.email",
       "status": 1,
       "version": 13
-    },
-    "SuperJav": {
-      "probe": "blocked",
-      "repository": "CXXX",
-      "repositoryUrl": "https://raw.githubusercontent.com/phisher98/CXXX/builds/CXXX.json",
-      "site": "https://supjav.com",
-      "status": 1,
-      "version": 7
     }
   }
 }
