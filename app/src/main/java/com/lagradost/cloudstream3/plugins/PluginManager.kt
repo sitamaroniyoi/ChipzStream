@@ -174,6 +174,22 @@ object PluginManager {
         }
     }
 
+    /**
+     * Hapus file OAT/VDEX milik satu plugin agar ART Android 14-16 selalu
+     * mengompilasi ulang bytecode .cs3 yang baru ditimpa tanpa perlu force close.
+     */
+    fun deleteOatForPlugin(file: File) {
+        try {
+            val oatDir = File(file.parentFile, "oat")
+            if (!oatDir.exists()) return
+            val baseName = file.nameWithoutExtension
+            oatDir.walkTopDown()
+                .filter { it.isFile && it.name.startsWith(baseName) }
+                .forEach { it.delete() }
+        } catch (_: Throwable) {
+        }
+    }
+
 
     fun getPluginsOnline(): Array<PluginData> {
         return getKey<Array<PluginData>>(PLUGINS_KEY) ?: emptyArray()
@@ -331,7 +347,7 @@ object PluginManager {
 
         // ioSafe {
         loadedOnlinePlugins = true
-        afterPluginsLoadedEvent.invoke(false)
+        afterPluginsLoadedEvent.invoke(updatedPlugins.isNotEmpty())
         // }
 
         Log.i(TAG, "Plugin update done!")
@@ -608,6 +624,7 @@ object PluginManager {
                 logError(t)
             }
 
+            deleteOatForPlugin(file)
             val loader = PathClassLoader(filePath, context.classLoader)
             var manifest: BasePlugin.Manifest
             loader.getResourceAsStream("manifest.json").use { stream ->
@@ -688,6 +705,7 @@ object PluginManager {
 
     fun unloadPlugin(absolutePath: String) {
         Log.i(TAG, "Unloading plugin: $absolutePath")
+        deleteOatForPlugin(File(absolutePath))
         val plugin = plugins[absolutePath]
         if (plugin == null) {
             Log.w(TAG, "Couldn't find plugin $absolutePath")
@@ -860,7 +878,6 @@ object PluginManager {
                 unloadPlugin(pluginData.savedData.filePath)
             } else {
                 val existingFile = File(pluginData.savedData.filePath)
-                if (existingFile.exists()) existingFile.delete()
 
                 if (downloadPlugin(
                         activity,
@@ -893,7 +910,7 @@ object PluginManager {
         }
 
         loadedOnlinePlugins = true
-        afterPluginsLoadedEvent.invoke(false)
+        afterPluginsLoadedEvent.invoke(updatedPlugins.isNotEmpty())
 
         Log.i("PluginManager", "Plugin update done!")
     }

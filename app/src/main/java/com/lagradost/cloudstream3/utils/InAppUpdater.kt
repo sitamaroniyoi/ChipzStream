@@ -41,7 +41,7 @@ object InAppUpdater {
     private const val GITHUB_USER_NAME = "sitamaroniyoi"
     private const val GITHUB_REPO = "ChipzStream"
 
-    private const val PRERELEASE_PACKAGE_NAME = "com.lagradost.cloudstream3.prerelease"
+    private const val PRERELEASE_PACKAGE_NAME = "com.chipzstream.app.prerelease"
     private const val LOG_TAG = "InAppUpdater"
 
     @Serializable

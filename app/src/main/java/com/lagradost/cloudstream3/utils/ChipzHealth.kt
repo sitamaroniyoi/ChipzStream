@@ -3,6 +3,8 @@ package com.lagradost.cloudstream3.utils
 import android.app.Activity
 import android.widget.Toast
 import com.lagradost.cloudstream3.APIHolder
+import com.lagradost.cloudstream3.MainActivity
+import com.lagradost.cloudstream3.TvType
 import com.lagradost.cloudstream3.utils.DataStore.getKey
 import com.lagradost.cloudstream3.utils.DataStore.setKey
 import kotlinx.coroutines.CoroutineScope
@@ -14,10 +16,9 @@ import kotlinx.coroutines.withTimeoutOrNull
 /** ChipzStream provider guard: weekly on-device health check with fallback. */
 object ChipzHealth {
     private val curated = setOf(
-        "Idlix", "Otakudesu", "Samehadaku", "Ngefilm", "Dubbindo", "IPTV",
-        "IndoTV", "MissAV", "SuperJav", "FullPorner", "Hanime", "Nekopoi"
+        "Idlix", "Otakudesu", "Samehadaku", "Ngefilm", "Dubbindo", "IPTV", "IndoTV"
     )
-    private const val WEEK_MS = 24L * 60 * 60 * 1000
+    private const val WEEK_MS = 7L * 24L * 60L * 60L * 1000L
 
     fun check(activity: Activity) {
         val last = activity.getKey<Long>("chipz_health_last") ?: 0L
@@ -25,8 +26,8 @@ object ChipzHealth {
         CoroutineScope(Dispatchers.IO).launch {
             try {
                 val disabled = mutableListOf<String>()
-                for (api in APIHolder.apis.toList()) {
-                    if (api.name !in curated) continue
+                for (api in APIHolder.apis.withLock { APIHolder.apis.toList() }) {
+                    if (api.name !in curated || TvType.NSFW in api.supportedTypes) continue
                     val ok = try {
                         val result = withTimeoutOrNull(20_000) { api.search("the") }
                         !result.isNullOrEmpty()
@@ -39,14 +40,21 @@ object ChipzHealth {
                     if (fails >= 3) disabled.add(api.name)
                 }
                 if (disabled.isNotEmpty()) {
-                    APIHolder.apis = APIHolder.apis.filter { it.name !in disabled }
-                    APIHolder.apiMap = null
-                    withContext(Dispatchers.Main) {
-                        Toast.makeText(
-                            activity,
-                            "Provider bermasalah dimatikan sementara: ${disabled.joinToString()}",
-                            Toast.LENGTH_LONG
-                        ).show()
+                    val toDisable = APIHolder.apis.withLock {
+                        APIHolder.apis.filter {
+                            it.name in disabled && TvType.NSFW !in it.supportedTypes
+                        }
+                    }
+                    if (toDisable.isNotEmpty()) {
+                        toDisable.forEach { APIHolder.removePluginMapping(it) }
+                        MainActivity.afterPluginsLoadedEvent.invoke(false)
+                        withContext(Dispatchers.Main) {
+                            Toast.makeText(
+                                activity,
+                                "Provider bermasalah dimatikan sementara: ${toDisable.joinToString { it.name }}",
+                                Toast.LENGTH_LONG
+                            ).show()
+                        }
                     }
                 }
                 activity.setKey("chipz_health_last", System.currentTimeMillis())

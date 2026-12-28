@@ -203,19 +203,18 @@ object DataStoreHelper {
             }
         }
 
-    fun setAccount(account: Account, showToast : Boolean = true) {
-        val homepage = currentHomePage
+    fun setAccount(account: Account, showToast: Boolean = true) {
+        val previousIndex = selectedKeyIndex
         selectedKeyIndex = account.keyIndex
         ChipzSeed.applyProfile(context, account.name)
         AccountManager.updateAccountIds()
-        if(showToast) {
+        if (showToast) {
             showToast(context?.getString(R.string.logged_account, account.name) ?: account.name)
         }
         MainActivity.bookmarksUpdatedEvent(true)
         MainActivity.reloadLibraryEvent(true)
-        val oldAccount = accounts.find { it.keyIndex == account.keyIndex }
-        if (oldAccount != null && currentHomePage != homepage) {
-            // This is not a new account, and the homepage has changed, reload it
+        if (previousIndex != account.keyIndex) {
+            MainActivity.afterPluginsLoadedEvent(false)
             MainActivity.reloadHomeEvent(true)
         }
         _selectedAccountNumberFlow.value += 1

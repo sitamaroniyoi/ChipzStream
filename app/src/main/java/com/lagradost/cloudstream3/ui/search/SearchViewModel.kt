@@ -24,6 +24,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.util.concurrent.ConcurrentHashMap
 
 
 data class ExpandableSearchList(
@@ -62,7 +63,8 @@ class SearchViewModel : ViewModel() {
     /** Save which providers can searched again and which search result page they are on.
      * Maps provider name to search list.
      * @see [HomeViewModel.expandable] */
-    private val expandableSearches: MutableMap<String, ExpandableSearchList> = mutableMapOf()
+    private val expandableSearches: MutableMap<String, ExpandableSearchList> =
+        ConcurrentHashMap()
 
     private var currentSearchIndex = 0
     private var onGoingSearch: Job? = null
@@ -137,26 +139,30 @@ class SearchViewModel : ViewModel() {
             val next = repo.search(query, nextPage)
             if (next is Resource.Success) {
                 val nextValue = next.value
-                expandableSearches[name]?.apply {
-                    this.hasNext = nextValue.hasNext
-                    this.currentPage = nextPage
-
-                    debugWarning({ nextValue.items.any { outer -> this.list.any { it.url == outer.url } } }) {
-                        "Expanded search contained an item that was previously already in the list.\nQuery = $query, ${nextValue.items} = ${this.list}"
+                val existing = expandableSearches[name]
+                if (existing != null) {
+                    debugWarning({ nextValue.items.any { outer -> existing.list.any { it.url == outer.url } } }) {
+                        "Expanded search contained an item that was previously already in the list.\nQuery = $query, ${nextValue.items} = ${existing.list}"
                     }
 
                     // just to be sure we are not adding the same shit for some reason
                     // Avoids weird behavior in the recyclerview by recreating the list
-                    this.list = (this.list + nextValue.items).distinctBy { it.url }
-                } ?: debugWarning {
-                    "Expanded an item not in search load named $name, current list is ${expandableSearches.keys}"
+                    expandableSearches[name] = existing.copy(
+                        list = (existing.list + nextValue.items).distinctBy { it.url },
+                        currentPage = nextPage,
+                        hasNext = nextValue.hasNext
+                    )
+                } else {
+                    debugWarning {
+                        "Expanded an item not in search load named $name, current list is ${expandableSearches.keys}"
+                    }
                 }
             } else {
-                current.hasNext = false
+                expandableSearches[name] = current.copy(hasNext = false)
             }
 
             _searchResponse.postValue(Resource.Success(bundleSearch(expandableSearches)))
-            _currentSearch.postValue(expandableSearches)
+            _currentSearch.postValue(HashMap(expandableSearches))
         }
 
         lock -= name
@@ -169,16 +175,36 @@ class SearchViewModel : ViewModel() {
         )
     }
 
-    private fun bundleSearch(lists: MutableMap<String, ExpandableSearchList>): ExpandableSearchList {
+    private fun relevanceScore(item: SearchResponse, tokens: List<String>): Int {
+        if (tokens.isEmpty()) return 0
+        val title = item.name.lowercase()
+        val url = item.url.lowercase()
+        var score = 0
+        for (token in tokens) {
+            if (title.contains(token)) score += 2
+            else if (url.contains(token)) score += 1
+        }
+        return score
+    }
+
+    private fun bundleSearch(lists: Map<String, ExpandableSearchList>): ExpandableSearchList {
+        val tokens = lastQuery.orEmpty()
+            .lowercase()
+            .split(Regex("[\\s\\-_+]+"))
+            .filter { it.length >= 2 }
+
         if (lists.size == 1) {
-            return lists.values.first()
+            val only = lists.values.first()
+            val ranked = if (tokens.isNotEmpty()) {
+                only.list.sortedByDescending { relevanceScore(it, tokens) }
+            } else {
+                only.list
+            }
+            return only.copy(list = ranked)
         }
 
         val list = ArrayList<SearchResponse>()
-        val nestedList =
-            lists.map { it.value.list }
-
-        // I do it this way to move the relevant search results to the top
+        val nestedList = lists.values.map { it.list }
         var index = 0
         while (true) {
             var added = 0
@@ -192,7 +218,12 @@ class SearchViewModel : ViewModel() {
             index++
         }
 
-        return ExpandableSearchList(list, 1, false)
+        val ranked = if (tokens.isNotEmpty()) {
+            list.sortedByDescending { relevanceScore(it, tokens) }
+        } else {
+            list
+        }
+        return ExpandableSearchList(ranked, 1, false)
     }
 
     private fun search(
@@ -240,12 +271,12 @@ class SearchViewModel : ViewModel() {
                             ExpandableSearchList(searchValue.items, 1, searchValue.hasNext)
                     }
 
-                    _currentSearch.postValue(expandableSearches)
+                    _currentSearch.postValue(HashMap(expandableSearches))
                 }
 
                 if (currentSearchIndex != currentIndex) return@withContext // this should prevent rewrite of existing data bug
 
-                _currentSearch.postValue(expandableSearches)
+                _currentSearch.postValue(HashMap(expandableSearches))
                 val list = bundleSearch(expandableSearches)
 
                 _searchResponse.postValue(Resource.Success(list))

@@ -204,6 +204,19 @@ class SearchFragment : BaseFragment<FragmentSearchBinding>(
     private fun reloadRepos(success: Boolean = false) = main {
         searchViewModel.reloadRepos()
         context?.filterProviderByPreferredMedia()?.let { validAPIs ->
+            // Prune selections of providers that no longer exist. Compare against
+            // ALL loaded providers (not the profile-filtered list) so switching to
+            // the Keluarga profile does not wipe NSFW selections made in YTTA.
+            val allNames = com.lagradost.cloudstream3.APIHolder.apis.withLock {
+                com.lagradost.cloudstream3.APIHolder.apis.map { it.name }.toSet()
+            }
+            if (selectedApis.isNotEmpty() && allNames.isNotEmpty()) {
+                val cleaned = selectedApis.filter { it in allNames }.toMutableSet()
+                if (cleaned.size != selectedApis.size) {
+                    selectedApis = cleaned
+                    DataStoreHelper.searchPreferenceProviders = cleaned.toList()
+                }
+            }
             bindChips(
                 binding?.tvtypesChipsScroll?.tvtypesChips,
                 selectedSearchTypes,
@@ -382,10 +395,6 @@ class SearchFragment : BaseFragment<FragmentSearchBinding>(
                         dialog.dismissSafe()
                     }
 
-                    cancelBtt?.setOnClickListener {
-                        dialog.dismissSafe()
-                    }
-
                     applyBtt?.setOnClickListener {
                         //if (currentApiName != selectedApiName) {
                         //    currentApiName?.let(callback)
@@ -470,11 +479,9 @@ class SearchFragment : BaseFragment<FragmentSearchBinding>(
                 is Resource.Success -> {
                     it.value.let { data ->
                         val list = data.list
-                        if (list.isNotEmpty()) {
-                            (binding.searchAutofitResults.adapter as? SearchAdapter)?.submitList(
-                                list
-                            )
-                        }
+                        (binding.searchAutofitResults.adapter as? SearchAdapter)?.submitList(
+                            list
+                        )
                     }
                     searchExitIcon?.alpha = 1f
                     binding.searchLoadingBar.alpha = 0f

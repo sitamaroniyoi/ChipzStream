@@ -69,9 +69,7 @@ object ChipzSeed {
         "https://cloudstream.zvlz.my.id/builds/repo.json" to
             listOf("Idlix", "Otakudesu", "Samehadaku", "IPTV"),
         "https://raw.githubusercontent.com/TeKuma25/IndoStream/builds/repo.json" to
-            listOf("Ngefilm", "Dubbindo", "IndoTV", "Nekopoi"),
-        "https://raw.githubusercontent.com/phisher98/CXXX/builds/CXXX.json" to
-            listOf("MissAV", "SuperJav", "FullPorner", "Hanime"),
+            listOf("Ngefilm", "Dubbindo", "IndoTV"),
     )
 
     /** Install the curated extension set once; retries on later launches if offline. */
@@ -127,8 +125,12 @@ object ChipzSeed {
                     return@launch
                 }
                 val newSeen = seen.toMutableSet()
+                var downloadedAny = false
+                val nsfwCategories = setOf("jav", "western", "hentai")
                 for (i in 0 until active.length()) {
                     val item = active.getJSONObject(i)
+                    val category = item.optString("category").lowercase()
+                    if (category in nsfwCategories) continue
                     val name = item.optString("name")
                     val repoUrl = item.optString("repositoryUrl")
                     if (name.isEmpty() || repoUrl.isEmpty() || name in installed) continue
@@ -142,15 +144,29 @@ object ChipzSeed {
                         activity, plugin.url, plugin.fileHash,
                         plugin.internalName, repoUrl, true
                     )
-                    if (ok) newSeen.add(name)
+                    if (ok) {
+                        newSeen.add(name)
+                        downloadedAny = true
+                    }
                 }
                 activity.setKey("chipz_seen_providers", newSeen.toTypedArray())
+                if (downloadedAny) {
+                    com.lagradost.cloudstream3.MainActivity.afterPluginsLoadedEvent.invoke(false)
+                }
                 val disabled = json.optJSONArray("disabled")
                 if (disabled != null && disabled.length() > 0) {
                     val names = (0 until disabled.length()).map { disabled.optString(it) }.toSet()
-                    com.lagradost.cloudstream3.APIHolder.apis =
-                        com.lagradost.cloudstream3.APIHolder.apis.filter { it.name !in names }
-                    com.lagradost.cloudstream3.APIHolder.apiMap = null
+                    val toDisable = com.lagradost.cloudstream3.APIHolder.apis.withLock {
+                        com.lagradost.cloudstream3.APIHolder.apis.filter {
+                            it.name in names && TvType.NSFW !in it.supportedTypes
+                        }
+                    }
+                    toDisable.forEach {
+                        com.lagradost.cloudstream3.APIHolder.removePluginMapping(it)
+                    }
+                    if (toDisable.isNotEmpty()) {
+                        com.lagradost.cloudstream3.MainActivity.afterPluginsLoadedEvent.invoke(false)
+                    }
                 }
             } catch (_: Throwable) {
             }

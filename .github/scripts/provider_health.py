@@ -3,7 +3,6 @@ import json, urllib.request, datetime
 REPOS = {
     "zvlzPlay": "https://cloudstream.zvlz.my.id/builds/repo.json",
     "IndoStream": "https://raw.githubusercontent.com/TeKuma25/IndoStream/builds/repo.json",
-    "CXXX": "https://raw.githubusercontent.com/phisher98/CXXX/builds/CXXX.json",
 }
 # category -> ordered candidates (first healthy wins, rest are fallbacks)
 CATEGORIES = {
@@ -11,9 +10,6 @@ CATEGORIES = {
     "anime": ["Otakudesu", "Samehadaku", "Kuramanime", "Anoboy"],
     "dub": ["Dubbindo"],
     "live": ["IPTV", "IndoTV"],
-    "jav": ["MissAV", "JAVPoint", "SuperJav"],
-    "western": ["FullPorner", "AllPornStream"],
-    "hentai": ["Hanime", "HentaiHaven", "Nekopoi"],
 }
 CURATED = sorted({name for names in CATEGORIES.values() for name in names})
 # Source sites behind each provider, probed daily to catch broken scrapers
@@ -24,12 +20,6 @@ SITES = {
     "Samehadaku": "https://samehadaku.email",
     "Ngefilm": "https://ngefilm.site",
     "Dubbindo": "https://dubbindo.com",
-    "MissAV": "https://missav.ws",
-    "JAVPoint": "https://javpoint.com",
-    "SuperJav": "https://supjav.com",
-    "FullPorner": "https://fullporner.com",
-    "Hanime": "https://hanime.tv",
-    "Nekopoi": "https://nekopoi.care",
 }
 
 def probe(url):

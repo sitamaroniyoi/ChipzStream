@@ -4,6 +4,7 @@ import com.lagradost.cloudstream3.CloudStreamApp.Companion.getKey
 import com.lagradost.cloudstream3.CommonActivity
 import com.lagradost.cloudstream3.ErrorLoadingException
 import com.lagradost.cloudstream3.InternalAPI
+import com.lagradost.cloudstream3.MainActivity.Companion.afterPluginsLoadedEvent
 import com.lagradost.cloudstream3.R
 import com.lagradost.cloudstream3.TvType
 import com.lagradost.cloudstream3.app
@@ -20,6 +21,7 @@ import com.lagradost.cloudstream3.plugins.RepositoryManager.convertRawGitUrl
 import com.lagradost.cloudstream3.plugins.RepositoryManager.parseRepoUrl
 import com.lagradost.cloudstream3.plugins.RepositoryManager.removeRepository
 import com.lagradost.cloudstream3.plugins.SitePlugin
+import com.lagradost.cloudstream3.ui.player.CS3IPlayer
 import com.lagradost.cloudstream3.ui.settings.ApkUpdater
 import com.lagradost.cloudstream3.ui.settings.ApkUpdater.isFileDigest
 import com.lagradost.cloudstream4.viewmodels.DigestPair
@@ -34,6 +36,7 @@ import kotlinx.collections.immutable.toPersistentList
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
+import java.security.DigestException
 import java.nio.file.AtomicMoveNotSupportedException
 import java.nio.file.Files
 import java.nio.file.StandardCopyOption
@@ -80,8 +83,8 @@ object AndroidRepositoryManager : RepositoryManager {
 
             val parsedRepository = app.get(
                 url = convertRawGitUrl(url),
-                cacheTime = 15,
-                cacheUnit = TimeUnit.MINUTES
+                cacheTime = 0,
+                cacheUnit = TimeUnit.SECONDS
             ).parsed<com.lagradost.cloudstream3.plugins.Repository>()
 
             /**
@@ -106,8 +109,8 @@ object AndroidRepositoryManager : RepositoryManager {
                 /** This should really be a list of size ~ 1 */
                 app.get(
                     url = convertRawGitUrl(url),
-                    cacheTime = 15,
-                    cacheUnit = TimeUnit.MINUTES
+                    cacheTime = 0,
+                    cacheUnit = TimeUnit.SECONDS
                 ).parsed<Array<SitePlugin>>()
             }.flatMap { plugins ->
                 plugins.map { plugin ->
@@ -186,23 +189,37 @@ object AndroidRepositoryManager : RepositoryManager {
 
         val tempFile = File.createTempFile(file.name, ".tmp", context.cacheDir)
 
-        tempFile.outputStream().use { writeStream ->
-            app.get(convertRawGitUrl(source.pluginUrl)).body.use { body ->
-                val readStream = body.byteStream()
-                ApkUpdater.transfer(
-                    writeStream = writeStream,
-                    readStream = readStream,
-                    length = source.size,
-                    downloadProgress = downloadProgress,
-                    digest = source.digest
-                )
+        suspend fun fetchWithTransfer(targetUrl: String) {
+            tempFile.outputStream().use { writeStream ->
+                app.get(
+                    url = convertRawGitUrl(targetUrl),
+                    cacheTime = 0,
+                    cacheUnit = TimeUnit.SECONDS
+                ).body.use { body ->
+                    val readStream = body.byteStream()
+                    ApkUpdater.transfer(
+                        writeStream = writeStream,
+                        readStream = readStream,
+                        length = source.size,
+                        downloadProgress = downloadProgress,
+                        digest = source.digest
+                    )
+                }
             }
+        }
+
+        try {
+            fetchWithTransfer(source.pluginUrl)
+        } catch (_: DigestException) {
+            // CDN terkadang masih menyajikan .cs3 lama; ulangi sekali dengan cache-buster.
+            val sep = if (source.pluginUrl.contains("?")) "&" else "?"
+            fetchWithTransfer("${source.pluginUrl}${sep}_ts=${System.currentTimeMillis()}")
         }
 
         // Always load the plugin
         unloadPlugin(file.absolutePath)
 
-        file.delete() // delete if we somehow already have this downloaded?
+        PluginManager.deleteOatForPlugin(file)
         file.parentFile?.mkdirs() // make the directories as Files.move needs this to work
 
         try {
@@ -235,6 +252,9 @@ object AndroidRepositoryManager : RepositoryManager {
             throw ErrorLoadingException("Unable to load plugin ${source.internalName}")
         }
 
+        CS3IPlayer.clearVideoCache(context)
+        afterPluginsLoadedEvent.invoke(true)
+
         return@withContext file.absolutePath
     }
 
@@ -263,7 +283,10 @@ object AndroidRepositoryManager : RepositoryManager {
     }
 
     override suspend fun deletePlugin(location: String) {
-        deletePlugin(File(location))
+        val file = File(location)
+        PluginManager.deleteOatForPlugin(file)
+        deletePlugin(file)
+        afterPluginsLoadedEvent.invoke(true)
     }
 
     override suspend fun deleteRepository(repository: RepositoryInfo) {

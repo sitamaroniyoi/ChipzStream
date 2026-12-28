@@ -850,6 +850,21 @@ class CS3IPlayer : IPlayer {
 
         private var simpleCache: SimpleCache? = null
 
+        fun clearVideoCache(context: Context) {
+            try {
+                simpleCache?.let { cache ->
+                    cache.keys.toList().forEach { key ->
+                        runCatching { cache.removeResource(key) }
+                    }
+                } ?: run {
+                    val dir = File(context.cacheDir, "exoplayer")
+                    if (dir.exists()) dir.deleteRecursively()
+                }
+            } catch (t: Throwable) {
+                logError(t)
+            }
+        }
+
         /// Create a small factory for small things, no cache, no cronet
         private fun createOnlineSource(
             headers: Map<String, String>?,
