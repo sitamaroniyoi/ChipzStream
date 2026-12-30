@@ -1,57 +1,129 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="?attr/primaryBlackBackground"
-    android:orientation="vertical">
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_chipz_bottom_sheet"
+    android:orientation="vertical"
+    android:paddingTop="10dp">
+
+    <View
+        android:layout_width="36dp"
+        android:layout_height="4dp"
+        android:layout_gravity="center_horizontal"
+        android:background="@drawable/bg_chipz_drag_handle"
+        android:importantForAccessibility="no" />
+
+    <androidx.appcompat.widget.AppCompatEditText
+        android:id="@+id/provider_search"
+        android:layout_width="match_parent"
+        android:layout_height="46dp"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/search_background"
+        android:drawablePadding="10dp"
+        android:hint="Cari plugin..."
+        android:imeOptions="actionSearch"
+        android:inputType="text"
+        android:maxLines="1"
+        android:nextFocusDown="@id/listview1"
+        android:paddingHorizontal="14dp"
+        android:textColor="@color/textColor"
+        android:textColorHint="@color/chipzTextMuted"
+        android:textSize="14sp"
+        app:drawableStartCompat="@drawable/search_icon"
+        app:drawableTint="@color/chipzTextMuted" />
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="12dp"
+        android:layout_marginTop="10dp">
+
+        <include
+            android:id="@+id/tvtypes_chips_scroll"
+            layout="@layout/tvtypes_chips_scroll" />
+    </FrameLayout>
 
     <ListView
         android:id="@+id/listview1"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_rowWeight="1"
-        android:layout_marginTop="10dp"
-        android:layout_marginBottom="60dp"
+        android:layout_height="0dp"
+        android:layout_weight="1"
         android:clipToPadding="false"
-        android:minHeight="0dp"
+        android:divider="@color/transparent"
+        android:dividerHeight="4dp"
+        android:minHeight="240dp"
         android:nestedScrollingEnabled="true"
-        android:nextFocusLeft="@id/apply_btt"
-        android:nextFocusRight="@id/cancel_btt"
+        android:nextFocusUp="@id/provider_search"
+        android:nextFocusDown="@id/random_provider_btn"
+        android:paddingHorizontal="12dp"
+        android:paddingVertical="8dp"
         android:requiresFadingEdge="vertical"
         tools:listitem="@layout/sort_bottom_single_provider_choice" />
 
-    <LinearLayout
-        android:orientation="vertical"
-        android:layout_gravity="bottom"
+    <View
         android:layout_width="match_parent"
-        android:layout_height="60dp">
-        <include layout="@layout/tvtypes_chips_scroll" android:id="@+id/tvtypes_chips_scroll" />
-        <LinearLayout
-            android:id="@+id/apply_btt_holder"
-            android:layout_width="match_parent"
-            android:layout_height="60dp"
-            android:layout_marginTop="-60dp"
-            android:layout_gravity="bottom"
-            android:gravity="bottom|end"
-            android:orientation="horizontal"
-            android:visibility="gone">
+        android:layout_height="1dp"
+        android:background="@color/chipzBorderHairline" />
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/apply_btt"
-                style="@style/WhiteButton"
-                android:layout_width="wrap_content"
-                android:layout_gravity="center_vertical|end"
-                android:text="@string/sort_apply" />
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:minHeight="52dp"
+        android:orientation="horizontal"
+        android:paddingHorizontal="16dp">
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/cancel_btt"
-                style="@style/BlackButton"
-                android:layout_width="wrap_content"
-                android:layout_gravity="center_vertical|end"
-                android:text="@string/sort_cancel" />
-        </LinearLayout>
+        <TextView
+            android:id="@+id/provider_count_text"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:fontFamily="@font/google_sans"
+            android:textColor="@color/chipzTextMuted"
+            android:textSize="12.5sp"
+            tools:text="7 provider" />
+
+        <TextView
+            android:id="@+id/random_provider_btn"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:clickable="true"
+            android:focusable="true"
+            android:fontFamily="@font/productsans_bold"
+            android:gravity="center_vertical"
+            android:minHeight="48dp"
+            android:nextFocusUp="@id/listview1"
+            android:paddingHorizontal="10dp"
+            android:text="Acak provider"
+            android:textColor="@color/colorAccent"
+            android:textSize="13.5sp"
+            android:textStyle="bold" />
     </LinearLayout>
 
-</FrameLayout>
+    <!-- Kept hidden so existing ViewBinding references stay intact -->
+    <LinearLayout
+        android:id="@+id/apply_btt_holder"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:orientation="horizontal"
+        android:visibility="gone">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/apply_btt"
+            style="@style/WhiteButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/sort_apply" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/cancel_btt"
+            style="@style/BlackButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/sort_cancel" />
+    </LinearLayout>
+</LinearLayout>

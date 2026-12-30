@@ -16,7 +16,7 @@ import kotlinx.coroutines.withTimeoutOrNull
 /** ChipzStream provider guard: weekly on-device health check with fallback. */
 object ChipzHealth {
     private val curated = setOf(
-        "Idlix", "Otakudesu", "Samehadaku", "Ngefilm", "Dubbindo", "IPTV", "IndoTV"
+        "Dutamovie", "Idlix", "Kuramanime", "Anoboy", "Dubbindo", "IndoTV", "IPTV"
     )
     private const val WEEK_MS = 7L * 24L * 60L * 60L * 1000L
 

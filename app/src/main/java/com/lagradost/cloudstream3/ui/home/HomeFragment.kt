@@ -5,10 +5,14 @@ import android.app.Activity
 import android.content.Context
 import android.content.DialogInterface
 import android.content.Intent
+import android.content.res.ColorStateList
+import android.graphics.Color
+import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.view.WindowManager
 import android.widget.AbsListView
 import android.widget.ArrayAdapter
 import android.widget.ImageView
@@ -17,11 +21,13 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.appcompat.app.AlertDialog
+import androidx.core.content.ContextCompat
 import androidx.core.net.toUri
 import androidx.core.view.doOnLayout
 import androidx.core.view.isGone
 import androidx.core.view.isInvisible
 import androidx.core.view.isVisible
+import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.activityViewModels
 import androidx.preference.PreferenceManager
 import androidx.recyclerview.widget.RecyclerView
@@ -400,6 +406,10 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(
 
             builder.setContentView(binding.root)
             builder.show()
+            builder.window?.setSoftInputMode(
+                WindowManager.LayoutParams.SOFT_INPUT_STATE_HIDDEN or
+                    WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE
+            )
             builder.let { dialog ->
                 val isMultiLang = getApiProviderLangSettings().let { set ->
                     set.size > 1 || set.contains(AllLanguagesName)
@@ -407,6 +417,8 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(
                 //dialog.window?.setGravity(Gravity.BOTTOM)
 
                 var currentApiName = selectedApiName
+                var searchQuery = ""
+                var refreshList: () -> Unit = {}
 
                 var currentValidApis: MutableList<MainAPI> = mutableListOf()
                 val preSelectedTypes = DataStoreHelper.homePreference.toMutableList()
@@ -446,7 +458,44 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(
                         val providerApi = currentValidApis[position]
                         val isPinned =
                             pinnedphashset.contains(providerApi.name)
-                        pinIcon.visibility = if (isPinned) View.VISIBLE else View.GONE
+                        val canPin = providerApi != noneApi && providerApi != randomApi
+                        pinIcon.isVisible = canPin
+                        if (canPin) {
+                            pinIcon.imageTintList = ColorStateList.valueOf(
+                                if (isPinned) ContextCompat.getColor(view.context, R.color.colorAccent)
+                                else Color.parseColor("#5A667E")
+                            )
+                            pinIcon.setOnClickListener {
+                                val pinnedp = DataStoreHelper.pinnedProviders.toMutableList()
+                                if (pinnedp.contains(providerApi.name)) pinnedp.remove(providerApi.name)
+                                else pinnedp.add(providerApi.name)
+                                DataStoreHelper.pinnedProviders = pinnedp.toTypedArray()
+                                refreshList()
+                            }
+                        } else {
+                            pinIcon.setOnClickListener(null)
+                        }
+
+                        if (providerApi.name == currentApiName) {
+                            val density = view.resources.displayMetrics.density
+                            view.background = GradientDrawable().apply {
+                                shape = GradientDrawable.RECTANGLE
+                                cornerRadius = 12f * density
+                                setColor(
+                                    ContextCompat.getColor(
+                                        view.context, R.color.chipzActivePillTint
+                                    )
+                                )
+                            }
+                            titleText?.setTextColor(
+                                ContextCompat.getColor(view.context, R.color.colorAccent)
+                            )
+                        } else {
+                            view.setBackgroundColor(Color.TRANSPARENT)
+                            titleText?.setTextColor(
+                                ContextCompat.getColor(view.context, R.color.textColor)
+                            )
+                        }
 
                         val pluginInstance = providerApi.sourcePlugin?.let { PluginManager.plugins[it] } as? Plugin
                         val isDownloadedPluginWithSettings = pluginInstance?.openSettings != null && !isLayout(TV)
@@ -461,6 +510,8 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(
                                     logError(e)
                                 }
                             }
+                        } else {
+                            settingsIcon.setOnClickListener(null)
                         }
 
                         return view
@@ -485,6 +536,11 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(
                     arrayAdapter.clear()
                     val sortedApis = validAPIs
                         .filter {
+                            if (searchQuery.isNotEmpty() &&
+                                !it.name.lowercase().contains(searchQuery) &&
+                                !getDisplayName(it.name).lowercase().contains(searchQuery)
+                            ) return@filter false
+
                             val isPinned = pinnedphashset.contains(it.name)
 
                             // Hide pinned NSFW when NSFW not selected. NSFW is distracting when not chosen.
@@ -508,11 +564,23 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(
 
                     val remainingApis = sortedApis.filterNot { pinnedphashset.contains(it.name) }
 
+                    val headerApis = if (searchQuery.isEmpty()) {
+                        validAPIs.take(2)
+                    } else {
+                        validAPIs.take(2).filter {
+                            it.name.lowercase().contains(searchQuery) ||
+                                getDisplayName(it.name).lowercase().contains(searchQuery)
+                        }
+                    }
+
                     currentValidApis = mutableListOf<MainAPI>().apply {
-                        addAll(validAPIs.take(2))
+                        addAll(headerApis)
                         addAll(pinnedApis)
                         addAll(remainingApis)
                     }
+
+                    val realCount = currentValidApis.count { it != noneApi && it != randomApi }
+                    binding.providerCountText.text = "$realCount provider"
 
                     val names = currentValidApis.map {
                         val displayName = getDisplayName(it.name)
@@ -525,9 +593,10 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(
                 }
                 // pin provider on hold
                 listView?.setOnItemLongClickListener { _, _, i, _ ->
-                    if (currentValidApis.isNotEmpty() && i > 1) {
+                    val api = currentValidApis.getOrNull(i)
+                    if (api != null && api != noneApi && api != randomApi) {
                         val pinnedp = DataStoreHelper.pinnedProviders.toMutableList()
-                        val thisapi = currentValidApis[i].name
+                        val thisapi = api.name
                         if (pinnedp.contains(thisapi)) {
                             pinnedp.remove(thisapi)
                         } else {
@@ -539,6 +608,8 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(
                     true
                 }
 
+                refreshList = { updateList() }
+
                 bindChips(
                     binding.tvtypesChipsScroll.tvtypesChips,
                     preSelectedTypes,
@@ -548,6 +619,16 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(
                     preSelectedTypes.addAll(list)
                     updateList()
                 }
+
+                binding.providerSearch.doAfterTextChanged {
+                    searchQuery = it?.toString().orEmpty().trim().lowercase()
+                    updateList()
+                }
+                binding.randomProviderBtn.setOnClickListener {
+                    callback(randomApi.name)
+                    dialog.dismissSafe()
+                }
+
                 updateList()
             }
         }

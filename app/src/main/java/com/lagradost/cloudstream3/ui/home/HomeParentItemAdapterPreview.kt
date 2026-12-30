@@ -7,6 +7,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
+import android.widget.LinearLayout
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.widget.SearchView
 import androidx.core.content.ContextCompat
@@ -316,6 +317,8 @@ class HomeParentItemAdapterPreview(
         private val previewViewpagerText: ViewGroup =
             itemView.findViewById(R.id.home_preview_viewpager_text)
 
+        private val heroDots: LinearLayout? = itemView.findViewById(R.id.home_hero_dots)
+
         // private val previewHeader: FrameLayout = itemView.findViewById(R.id.home_preview)
         private val resumeHolder: View = itemView.findViewById(R.id.home_watch_holder)
         private val resumeRecyclerView: RecyclerView =
@@ -482,6 +485,7 @@ class HomeParentItemAdapterPreview(
         private val previewCallback: ViewPager2.OnPageChangeCallback =
             object : ViewPager2.OnPageChangeCallback() {
                 override fun onPageSelected(position: Int) {
+                    updateHeroDots(previewAdapter.itemCount, position)
                     previewAdapter.apply {
                         if (position >= itemCount - 1 && hasMoreItems) {
                             hasMoreItems = false // don't make two requests
@@ -495,6 +499,39 @@ class HomeParentItemAdapterPreview(
 
         fun onViewDetachedFromWindow() {
             previewViewpager.unregisterOnPageChangeCallback(previewCallback)
+        }
+
+        private fun updateHeroDots(total: Int, activeIndex: Int) {
+            val container = heroDots ?: return
+            val count = total.coerceAtMost(6)
+            if (count <= 1) {
+                container.isVisible = false
+                return
+            }
+            container.isVisible = true
+            val activeDot = ((activeIndex % count) + count) % count
+            if (container.childCount != count) {
+                container.removeAllViews()
+                val gap = (5 * container.resources.displayMetrics.density).toInt()
+                repeat(count) {
+                    val dot = View(container.context).apply {
+                        layoutParams = LinearLayout.LayoutParams(
+                            LinearLayout.LayoutParams.WRAP_CONTENT,
+                            LinearLayout.LayoutParams.WRAP_CONTENT
+                        ).apply {
+                            marginStart = gap / 2
+                            marginEnd = gap / 2
+                        }
+                    }
+                    container.addView(dot)
+                }
+            }
+            for (i in 0 until count) {
+                val dot = container.getChildAt(i)
+                val res = if (i == activeDot) R.drawable.bg_chipz_dot_active else R.drawable.bg_chipz_dot_inactive
+                dot.setBackgroundResource(res)
+                dot.requestLayout()
+            }
         }
 
         private val toggleList = listOf<Pair<Chip, WatchType>>(
@@ -692,6 +729,7 @@ class HomeParentItemAdapterPreview(
                     }
                     // Explicitly bind the current item to ensure instant loading
                     val currentPos = previewViewpager.currentItem
+                    updateHeroDots(preview.value.second.size, currentPos)
                     val item = preview.value.second.getOrNull(currentPos)
                     if (item != null) {
                         onSelect(item, currentPos)

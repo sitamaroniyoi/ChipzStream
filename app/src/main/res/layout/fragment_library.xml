@@ -15,10 +15,12 @@
         android:layout_gravity="center"
         android:layout_margin="30dp"
         android:gravity="center"
+        android:drawablePadding="14dp"
         android:padding="24dp"
-        android:textColor="?attr/grayTextColor"
+        android:textColor="@color/chipzTextMuted"
         android:textSize="15sp"
         android:visibility="gone"
+        app:drawableTopCompat="@drawable/ic_chipz_empty_library"
         tools:visibility="visible" />
 
     <com.google.android.material.appbar.AppBarLayout

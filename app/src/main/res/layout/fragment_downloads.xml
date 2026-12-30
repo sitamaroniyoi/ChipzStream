@@ -350,10 +350,12 @@
             android:layout_marginBottom="30dp"
             android:text="@string/downloads_empty"
             android:gravity="center"
+            android:drawablePadding="14dp"
             android:padding="24dp"
-            android:textColor="?attr/grayTextColor"
+            android:textColor="@color/chipzTextMuted"
             android:textSize="15sp"
             android:visibility="gone"
+            app:drawableTopCompat="@drawable/ic_chipz_empty_downloads"
             tools:visibility="visible" />
     </FrameLayout>
 

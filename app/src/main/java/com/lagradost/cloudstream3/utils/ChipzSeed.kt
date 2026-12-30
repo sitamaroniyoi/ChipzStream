@@ -60,27 +60,42 @@ object ChipzSeed {
         }
     }
 
-    private fun familyMediaTypes(): MutableSet<String> =
+    private fun familyTvTypes(): List<TvType> =
         TvType.entries.filter {
-            it !in setOf(TvType.NSFW, TvType.Torrent, TvType.AudioBook, TvType.Podcast, TvType.Music, TvType.Audio)
-        }.map { it.ordinal.toString() }.toMutableSet()
+            it !in setOf(
+                TvType.NSFW, TvType.Live, TvType.Torrent,
+                TvType.AudioBook, TvType.Podcast, TvType.Music, TvType.Audio
+            )
+        }
+
+    private fun familyMediaTypes(): MutableSet<String> =
+        familyTvTypes().map { it.ordinal.toString() }.toMutableSet()
 
     private val defaultPlugins = listOf(
         "https://cloudstream.zvlz.my.id/builds/repo.json" to
-            listOf("Idlix", "Otakudesu", "Samehadaku", "IPTV"),
+            listOf("Idlix", "Kuramanime", "IPTV"),
         "https://raw.githubusercontent.com/TeKuma25/IndoStream/builds/repo.json" to
-            listOf("Ngefilm", "Dubbindo", "IndoTV"),
+            listOf("Dutamovie", "Anoboy", "Dubbindo", "IndoTV"),
     )
 
     /** Install the curated extension set once; retries on later launches if offline. */
     fun installDefaults(activity: Activity) {
-        if (activity.getKey<Boolean>("chipz_plugins_v1") == true) return
+        if (activity.getKey<Boolean>("chipz_plugins_v2") == true) return
         CoroutineScope(Dispatchers.IO).launch {
             try {
                 val installed = PluginManager.getPluginsOnline().map { it.internalName }.toSet()
+                val seen = activity.getKey<Array<String>>("chipz_seen_providers")
+                    ?.toMutableSet() ?: mutableSetOf()
+                // Providers that were already defaults before v1.5.1: if the user
+                // deleted one of those, respect it. New defaults (Dutamovie,
+                // Kuramanime, Anoboy) install even if syncRemote marked them seen.
+                val oldDefaults = setOf("Idlix", "IPTV", "Dubbindo", "IndoTV")
                 var allDone = true
+                var downloadedAny = false
                 for ((repoUrl, names) in defaultPlugins) {
-                    val wanted = names.filter { it !in installed }
+                    val wanted = names.filter {
+                        it !in installed && !(it in seen && it in oldDefaults)
+                    }
                     if (wanted.isEmpty()) continue
                     val plugins = RepositoryManager.getRepoPlugins(
                         RepositoryData(repoUrl, repoUrl)
@@ -92,10 +107,26 @@ object ChipzSeed {
                             activity, plugin.url, plugin.fileHash,
                             plugin.internalName, repoUrl, true
                         )
-                        if (!ok) allDone = false
+                        if (ok) {
+                            downloadedAny = true
+                            seen.add(name)
+                        } else allDone = false
                     }
                 }
-                if (allDone) activity.setKey("chipz_plugins_v1", true)
+                if (downloadedAny) {
+                    activity.setKey("chipz_seen_providers", seen.toTypedArray())
+                }
+                if (allDone) activity.setKey("chipz_plugins_v2", true)
+                val homeBefore = DataStoreHelper.currentHomePage
+                if (homeBefore.isNullOrBlank() || homeBefore == "None") {
+                    val currentAccountName = DataStoreHelper.accounts
+                        .firstOrNull { it.keyIndex == DataStoreHelper.selectedKeyIndex }?.name
+                        ?: "Keluarga"
+                    applyProfile(activity, currentAccountName)
+                }
+                if (downloadedAny || DataStoreHelper.currentHomePage != homeBefore) {
+                    com.lagradost.cloudstream3.MainActivity.afterPluginsLoadedEvent.invoke(false)
+                }
             } catch (_: Throwable) {
             }
         }
@@ -173,21 +204,47 @@ object ChipzSeed {
         }
     }
 
-    /** NSFW follows the profile: on inside YTTA only, off everywhere else. */
+    /** Profile separation: NSFW inside YTTA only, Live in Livestreaming, family types elsewhere. */
     fun applyProfile(context: Context?, accountName: String) {
         val ctx = context ?: return
         try {
-            val isYtta = accountName == YTTA
             val prefs = PreferenceManager.getDefaultSharedPreferences(ctx)
-            val types = (prefs.getStringSet("prefer_media_type_key_2", null)
-                ?: familyMediaTypes()).toMutableSet()
-            if (isYtta) types.add(TvType.NSFW.ordinal.toString())
-            else types.remove(TvType.NSFW.ordinal.toString())
-            prefs.edit()
-                .putBoolean("enable_nsfw_on_providers_key", isYtta)
-                .putStringSet("prefer_media_type_key_2", types)
-                .apply()
+            when {
+                accountName == YTTA -> {
+                    prefs.edit()
+                        .putBoolean("enable_nsfw_on_providers_key", true)
+                        .putStringSet("prefer_media_type_key_2", mutableSetOf(TvType.NSFW.ordinal.toString()))
+                        .apply()
+                    DataStoreHelper.homePreference = listOf(TvType.NSFW)
+                }
+                accountName.equals("Livestreaming", ignoreCase = true) -> {
+                    prefs.edit()
+                        .putBoolean("enable_nsfw_on_providers_key", false)
+                        .putStringSet("prefer_media_type_key_2", mutableSetOf(TvType.Live.ordinal.toString()))
+                        .apply()
+                    DataStoreHelper.homePreference = listOf(TvType.Live)
+                    ensureDefaultHome(listOf("IndoTV", "IPTV"))
+                }
+                else -> {
+                    prefs.edit()
+                        .putBoolean("enable_nsfw_on_providers_key", false)
+                        .putStringSet("prefer_media_type_key_2", familyMediaTypes())
+                        .apply()
+                    DataStoreHelper.homePreference = familyTvTypes()
+                    ensureDefaultHome(listOf("Idlix", "Dutamovie"))
+                }
+            }
         } catch (_: Throwable) {
         }
+    }
+
+    private fun ensureDefaultHome(preferredOrder: List<String>) {
+        val current = DataStoreHelper.currentHomePage
+        if (!current.isNullOrBlank() && current != "None") return
+        val available = com.lagradost.cloudstream3.APIHolder.apis.withLock {
+            com.lagradost.cloudstream3.APIHolder.apis.map { it.name }.toSet()
+        }
+        val pick = preferredOrder.firstOrNull { it in available } ?: return
+        DataStoreHelper.currentHomePage = pick
     }
 }
