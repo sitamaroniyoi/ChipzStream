@@ -100,13 +100,16 @@ internal fun darkScheme() = CloudStreamColorScheme(
 
 internal fun amoledScheme() = darkScheme().copy(
     background = CloudStreamPalette.AmoledBlack,
-    surface = CloudStreamPalette.AmoledBlack,
-    surfaceVariant = CloudStreamPalette.AmoledBlack,
-    surfaceContainer = CloudStreamPalette.AmoledBlack,
+    surface = Color(0xFF0E1118),
+    surfaceVariant = Color(0xFF181D29),
+    surfaceContainer = Color(0xFF161A24),
 )
 
-internal fun amoledLightScheme() = amoledScheme().copy(
-    surfaceVariant = CloudStreamPalette.AmoledNearBlack,
+internal fun amoledLightScheme() = darkScheme().copy(
+    background = Color(0xFF18181B),
+    surface = Color(0xFF232329),
+    surfaceVariant = Color(0xFF2E2E36),
+    surfaceContainer = Color(0xFF232329),
 )
 
 internal fun lightScheme() = CloudStreamColorScheme(

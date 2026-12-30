@@ -988,15 +988,35 @@ open class ResultFragmentPhone : BaseFragment<FragmentResultSwipeBinding>(
                             )
                         }
                     }
-                    resultPosterBackground.loadImage(
-                        d.posterBackgroundImage ?: d.posterImage,
-                        headers = d.posterHeaders
-                    ) {
-                        error {
-                            getImageFromDrawable(
-                                context ?: return@error null,
-                                R.drawable.default_cover
-                            )
+                    val bgImage = d.posterBackgroundImage
+                    val fallbackImage = d.posterImage
+                    if (bgImage != null && fallbackImage != null && bgImage != fallbackImage) {
+                        resultPosterBackground.loadImage(bgImage, headers = d.posterHeaders) {
+                            listener(onError = { _, _ ->
+                                resultPosterBackground.loadImage(
+                                    fallbackImage,
+                                    headers = d.posterHeaders
+                                ) {
+                                    error {
+                                        getImageFromDrawable(
+                                            context ?: return@error null,
+                                            R.drawable.default_cover
+                                        )
+                                    }
+                                }
+                            })
+                        }
+                    } else {
+                        resultPosterBackground.loadImage(
+                            bgImage ?: fallbackImage,
+                            headers = d.posterHeaders
+                        ) {
+                            error {
+                                getImageFromDrawable(
+                                    context ?: return@error null,
+                                    R.drawable.default_cover
+                                )
+                            }
                         }
                     }
 

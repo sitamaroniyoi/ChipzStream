@@ -58,7 +58,17 @@ class HomeScrollAdapter(
 
         when (binding) {
             is HomeScrollViewBinding -> {
-                binding.homeScrollPreview.loadImage(posterUrl, item.posterHeaders)
+                val bgUrl = item.backgroundPosterUrl?.takeIf { it.isNotBlank() }
+                val posterFallback = item.posterUrl?.takeIf { it.isNotBlank() }
+                if (bgUrl != null && posterFallback != null && bgUrl != posterFallback) {
+                    binding.homeScrollPreview.loadImage(bgUrl, item.posterHeaders) {
+                        listener(onError = { _, _ ->
+                            binding.homeScrollPreview.loadImage(posterFallback, item.posterHeaders)
+                        })
+                    }
+                } else {
+                    binding.homeScrollPreview.loadImage(bgUrl ?: posterFallback, item.posterHeaders)
+                }
                 val metaParts = buildList {
                     val scoreText = item.score?.toStringNull(0.1, 10, 1, false)
                     if (!scoreText.isNullOrBlank()) add("★ $scoreText")

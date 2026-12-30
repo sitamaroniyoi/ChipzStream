@@ -768,4 +768,5 @@
     <string name="start_paused_settings">Memulai video yang sedang dijeda</string>
     <string name="start_paused_settings_des">Kurangi stres saat memilih sumber informasi</string>
     <string name="background">Latar Belakang</string>
+    <string name="chipz_search_settings_hint">Cari pengaturan...</string>
 </resources>

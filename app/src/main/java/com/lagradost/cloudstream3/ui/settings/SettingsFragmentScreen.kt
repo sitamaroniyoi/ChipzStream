@@ -361,7 +361,7 @@ object SettingsFragmentScreen : Screen {
                     }
                 },
             placeholder = {
-                Text(text = stringResource(R.string.search_hint))
+                Text(text = stringResource(R.string.chipz_search_settings_hint))
             },
             shape = CircleShape,
             colors = TextFieldDefaults.colors(

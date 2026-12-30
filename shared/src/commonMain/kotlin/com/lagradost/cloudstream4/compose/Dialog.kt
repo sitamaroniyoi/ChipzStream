@@ -54,7 +54,7 @@ fun ActionDialog(
     confirm: () -> Unit
 ) {
     AlertDialog(
-        containerColor = MaterialTheme.colorScheme.background,
+        containerColor = MaterialTheme.colorScheme.surfaceContainer,
         onDismissRequest = dismiss,
         title = {
             if (icon == null) {
@@ -84,7 +84,7 @@ fun ActionDialog(
 fun SingleSelectDialog(
     modifier: Modifier = Modifier,
     shape: Shape = AlertDialogDefaults.shape,
-    containerColor: Color = MaterialTheme.colorScheme.background,
+    containerColor: Color = MaterialTheme.colorScheme.surfaceContainer,
     iconContentColor: Color = AlertDialogDefaults.iconContentColor,
     tonalElevation: Dp = AlertDialogDefaults.TonalElevation,
     icon: @Composable (() -> Unit)? = null,
@@ -122,7 +122,7 @@ fun SingleSelectDialog(
 fun <T> SingleSelectDialog(
     modifier: Modifier = Modifier,
     shape: Shape = AlertDialogDefaults.shape,
-    containerColor: Color = MaterialTheme.colorScheme.background,
+    containerColor: Color = MaterialTheme.colorScheme.surfaceContainer,
     iconContentColor: Color = AlertDialogDefaults.iconContentColor,
     tonalElevation: Dp = AlertDialogDefaults.TonalElevation,
     icon: @Composable (() -> Unit)? = null,
@@ -204,7 +204,7 @@ fun <T> SingleSelectDialog(
 fun <T> SinglePairSelectDialog(
     modifier: Modifier = Modifier,
     shape: Shape = AlertDialogDefaults.shape,
-    containerColor: Color = colors.background,
+    containerColor: Color = colors.surfaceContainer,
     iconContentColor: Color = AlertDialogDefaults.iconContentColor,
     tonalElevation: Dp = AlertDialogDefaults.TonalElevation,
     icon: @Composable (() -> Unit)? = null,
@@ -336,7 +336,7 @@ fun <T> SingleSelectionItem(
 fun <T> MultiSelectDialog(
     modifier: Modifier = Modifier,
     shape: Shape = AlertDialogDefaults.shape,
-    containerColor: Color = MaterialTheme.colorScheme.background,
+    containerColor: Color = MaterialTheme.colorScheme.surfaceContainer,
     iconContentColor: Color = AlertDialogDefaults.iconContentColor,
     tonalElevation: Dp = AlertDialogDefaults.TonalElevation,
     icon: @Composable (() -> Unit)? = null,

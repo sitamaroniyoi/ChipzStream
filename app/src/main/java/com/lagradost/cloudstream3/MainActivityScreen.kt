@@ -263,7 +263,7 @@ object MainActivityScreen : Screen {
 
         AlertDialog(
             properties = DialogProperties(usePlatformDefaultWidth = false),
-            containerColor = MaterialTheme.colorScheme.background,
+            containerColor = MaterialTheme.colorScheme.surfaceContainer,
             onDismissRequest = {
                 if (cancelable) {
                     onAction(Dismiss)

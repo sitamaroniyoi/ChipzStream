@@ -87,8 +87,10 @@
     </style>
 
     <style name="AmoledModeLight" parent="AmoledMode">
+        <item name="primaryBlackBackground">@color/chipzGrayBg</item>
+        <item name="iconGrayBackground">@color/chipzGraySurface</item>
         <item name="primaryGrayBackground">@color/amoledModeLight</item>
-        <item name="boxItemBackground">@color/amoledModeLight</item>
+        <item name="boxItemBackground">@color/chipzGraySurface</item>
     </style>
 
     <style name="ChipFilled" parent="@style/Widget.Material3.Chip.Filter">

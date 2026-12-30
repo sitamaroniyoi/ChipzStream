@@ -30,7 +30,9 @@
     <color name="progressBackgroundColor">#1AFFFFFF</color>
 
     <color name="dubColorText">#042422</color> <!--3b65f5 f18c82 8294F1-->
-    <color name="amoledModeLight">#121213</color>
+    <color name="amoledModeLight">#2E2E36</color>
+    <color name="chipzGrayBg">#18181B</color>
+    <color name="chipzGraySurface">#232329</color>
 
     <color name="dubColorBg">#14B8A6</color>
     <color name="subColorText">#FFF1F2</color> <!--F53B66 FA3D79-->

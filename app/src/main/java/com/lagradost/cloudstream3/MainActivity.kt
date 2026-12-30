@@ -1387,6 +1387,14 @@ class MainActivity : AppCompatActivity(), ColorPickerDialogListener, BiometricCa
                         // download queue wait for these.
                         PluginManager.loadedOnlinePlugins = true
                         afterPluginsLoadedEvent.invoke(false)
+                        val currentAccName = DataStoreHelper.getCurrentAccount()?.name
+                        if (!currentAccName.isNullOrBlank()) {
+                            val homeBefore = DataStoreHelper.currentHomePage
+                            ChipzSeed.applyProfile(this@MainActivity, currentAccName)
+                            if (homeBefore != DataStoreHelper.currentHomePage) {
+                                afterPluginsLoadedEvent.invoke(true)
+                            }
+                        }
                     }
                     ChipzSeed.installDefaults(this@MainActivity)
                     ChipzHealth.check(this@MainActivity)

@@ -829,9 +829,10 @@ object AccountScreen {
                 Spacer(Modifier.height(MaterialTheme.padding.small))
                 Text(
                     text = account.name,
-                    style = MaterialTheme.typography.bodyLarge,
+                    style = MaterialTheme.typography.bodyMedium,
                     textAlign = TextAlign.Center,
-                    maxLines = 2,
+                    maxLines = 1,
+                    softWrap = false,
                     overflow = TextOverflow.Ellipsis
                 )
             }

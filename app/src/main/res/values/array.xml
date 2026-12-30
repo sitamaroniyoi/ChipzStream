@@ -317,8 +317,8 @@
         <item>Silent Blue</item>
     </string-array>
     <string-array name="themes_names_values">
-        <item>AmoledLight</item>
         <item>Black</item>
+        <item>AmoledLight</item>
         <item>Amoled</item>
         <item>Light</item>
         <item>System</item>
