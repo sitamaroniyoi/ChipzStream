@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-29T06:38:06.722601+00:00",
+  "checked_at": "2026-12-30T05:43:47.223734+00:00",
   "providers": {
     "Anoboy": {
       "repository": "IndoStream",
@@ -70,7 +70,7 @@
       "version": 7
     },
     "Samehadaku": {
-      "probe": "empty",
+      "probe": "down",
       "repository": "zvlzPlay",
       "repositoryUrl": "https://cloudstream.zvlz.my.id/builds/repo.json",
       "site": "https://samehadaku.email",
