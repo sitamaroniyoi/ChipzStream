@@ -538,7 +538,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(
                         .filter {
                             if (searchQuery.isNotEmpty() &&
                                 !it.name.lowercase().contains(searchQuery) &&
-                                !getDisplayName(it.name).lowercase().contains(searchQuery)
+                                getDisplayName(it.name)?.lowercase()?.contains(searchQuery) != true
                             ) return@filter false
 
                             val isPinned = pinnedphashset.contains(it.name)
@@ -569,7 +569,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(
                     } else {
                         validAPIs.take(2).filter {
                             it.name.lowercase().contains(searchQuery) ||
-                                getDisplayName(it.name).lowercase().contains(searchQuery)
+                                getDisplayName(it.name)?.lowercase()?.contains(searchQuery) == true
                         }
                     }
 
