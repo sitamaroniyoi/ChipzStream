@@ -8,9 +8,11 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.LinearLayout
+import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.widget.SearchView
 import androidx.core.content.ContextCompat
+import androidx.core.view.doOnAttach
 import androidx.core.view.isGone
 import androidx.core.view.isVisible
 import androidx.lifecycle.LifecycleOwner
@@ -39,6 +41,7 @@ import com.lagradost.cloudstream3.ui.WatchType
 import com.lagradost.cloudstream3.ui.account.AccountHelper.showAccountEditDialog
 import com.lagradost.cloudstream3.ui.account.AccountHelper.showAccountSelectLinear
 import com.lagradost.cloudstream3.ui.account.AccountViewModel
+import com.lagradost.cloudstream3.ui.home.HomeFragment.Companion.selectHomepage
 import com.lagradost.cloudstream3.ui.result.FOCUS_SELF
 import com.lagradost.cloudstream3.ui.result.ResultFragment.bindLogo
 import com.lagradost.cloudstream3.ui.result.ResultViewModel2
@@ -341,6 +344,13 @@ class HomeParentItemAdapterPreview(
         private val alternativeAccountPadding: View? =
             itemView.findViewById(R.id.alternative_account_padding)
 
+        private val topProviderPill: View? = itemView.findViewById(R.id.home_top_provider_pill)
+        private val topProviderName: TextView? =
+            itemView.findViewById(R.id.home_top_provider_name)
+        private val altProviderPill: View? = itemView.findViewById(R.id.alt_top_provider_pill)
+        private val altProviderName: TextView? =
+            itemView.findViewById(R.id.alt_top_provider_name)
+
         private val homeNonePadding: View = itemView.findViewById(R.id.home_none_padding)
 
         fun onSelect(item: LoadResponse, position: Int) {
@@ -581,6 +591,36 @@ class HomeParentItemAdapterPreview(
 
             headProfilePicCard?.isGone = isLayout(TV or EMULATOR)
             alternateHeadProfilePicCard?.isGone = isLayout(TV or EMULATOR)
+
+            val isPhoneUi = !isLayout(TV or EMULATOR)
+            topProviderPill?.isVisible = isPhoneUi
+            altProviderPill?.isVisible = isPhoneUi
+
+            if (isPhoneUi) {
+                val openProviderPicker = View.OnClickListener { v ->
+                    v.context.selectHomepage(viewModel.apiName.value) { api ->
+                        viewModel.loadAndCancel(api, forceReload = true, fromUI = true)
+                    }
+                }
+                topProviderPill?.setOnClickListener(openProviderPicker)
+                altProviderPill?.setOnClickListener(openProviderPicker)
+
+                // NOTE: do not use the mvvm View.observe helper here: it calls
+                // removeObservers(owner), which would unregister HomeFragment's
+                // own apiName observer sharing the same lifecycle owner.
+                topProviderName?.let { nameView ->
+                    nameView.doOnAttach { view ->
+                        val owner = view.findViewTreeLifecycleOwner() ?: return@doOnAttach
+                        viewModel.apiName.observe(owner) { name ->
+                            val label = if (name.isNullOrBlank() || name == "None") {
+                                nameView.context.getString(R.string.home_source)
+                            } else name
+                            nameView.text = label
+                            altProviderName?.text = label
+                        }
+                    }
+                }
+            }
 
             (headProfilePic ?: alternateHeadProfilePic)?.observe(viewModel.currentAccount) { currentAccount ->
                 headProfilePic?.loadImage(currentAccount?.image)

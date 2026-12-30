@@ -14,6 +14,7 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -22,6 +23,9 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.window.DialogProperties
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.lagradost.cloudstream3.mvvm.getStackTracePretty
 import com.lagradost.cloudstream3.plugins.PluginManager
@@ -49,7 +53,6 @@ import com.lagradost.cloudstream4.viewmodels.GithubViewModel
 import com.mihon.material.padding
 
 object MainActivityScreen : Screen {
-    private var hasSearchedForUpdate: Boolean = false
 
     @Composable
     fun githubViewModel(): GithubViewModel? {
@@ -69,13 +72,8 @@ object MainActivityScreen : Screen {
                 settings = settings,
                 updater = ApkUpdater,
                 repository = GithubReleases,
-            ).apply {
-                /** Only search once per session when not in safe mode */
-                if (!hasSearchedForUpdate && !PluginManager.isSafeMode()) {
-                    hasSearchedForUpdate = true
-                    onAction(AutoSearchForUpdate)
-                }
-            }
+                currentTimeMs = { System.currentTimeMillis() },
+            )
         }
     }
 
@@ -87,6 +85,20 @@ object MainActivityScreen : Screen {
     @Composable
     fun GithubView() {
         val updateViewModel = githubViewModel() ?: return
+
+        // Re-check for updates on every resume; GithubViewModel enforces the
+        // 6 hour cooldown (and retries after failures), so this stays cheap.
+        val lifecycleOwner = LocalLifecycleOwner.current
+        DisposableEffect(lifecycleOwner, updateViewModel) {
+            val observer = LifecycleEventObserver { _, event ->
+                if (event == Lifecycle.Event.ON_RESUME && !PluginManager.isSafeMode()) {
+                    updateViewModel.onAction(AutoSearchForUpdate)
+                }
+            }
+            lifecycleOwner.lifecycle.addObserver(observer)
+            onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+        }
+
         val state by updateViewModel.state.collectAsState()
         GithubState(state, updateViewModel::onAction)
     }

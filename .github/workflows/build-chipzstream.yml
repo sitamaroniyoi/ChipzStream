@@ -30,6 +30,8 @@ jobs:
           VER=$(grep -m1 '^versionName' gradle/libs.versions.toml | sed -E 's/.*"([^"]+)".*/\1/')
           test -n "$VER"
           echo "name=$VER" >> "$GITHUB_OUTPUT"
+      - name: Run updater unit tests
+        run: ./gradlew :app:testStableDebugUnitTest --tests "com.lagradost.cloudstream3.utils.ChipzUpdatePolicyTest" --console=plain
       - name: Build release APK
         run: ./gradlew :app:assembleStableRelease --build-cache --parallel --console=plain
       - name: Sign APK

@@ -59,10 +59,21 @@ class HomeScrollAdapter(
         when (binding) {
             is HomeScrollViewBinding -> {
                 binding.homeScrollPreview.loadImage(posterUrl, item.posterHeaders)
+                val metaParts = buildList {
+                    val scoreText = item.score?.toStringNull(0.1, 10, 1, false)
+                    if (!scoreText.isNullOrBlank()) add("★ $scoreText")
+                    add(
+                        item.type.name.replace("TvSeries", "TV")
+                            .replace("AnimeMovie", "Movie")
+                    )
+                    item.year?.let { add(it.toString()) }
+                    val genreText = item.tags?.take(2)?.joinToString(", ")
+                    if (!genreText.isNullOrBlank()) add(genreText)
+                }
                 binding.homeScrollPreviewTags.apply {
-                    text = item.tags?.joinToString(" • ") ?: ""
-                    isGone = item.tags.isNullOrEmpty()
-                    maxLines = 2
+                    text = metaParts.joinToString("  •  ")
+                    isGone = metaParts.isEmpty()
+                    maxLines = 1
                 }
                 binding.homeScrollPreviewTitle.text = item.name.html()
 

@@ -18,6 +18,7 @@ import android.widget.AbsListView
 import android.widget.ArrayAdapter
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
+import androidx.core.content.ContextCompat
 import androidx.core.view.isGone
 import androidx.core.view.isInvisible
 import androidx.core.view.isVisible
@@ -438,6 +439,15 @@ open class ResultFragmentPhone : BaseFragment<FragmentResultSwipeBinding>(
         recommendationBinding = binding.resultRecommendations
         syncBinding = binding.resultSync
 
+        // ChipzStream 4-column action strip delegates to the existing
+        // top-bar/FAB listeners (kept hidden) so no logic is duplicated.
+        resultBinding?.apply {
+            chipzActionSearch.setOnClickListener { binding.resultSearch.performClick() }
+            chipzActionBookmark.setOnClickListener { binding.resultBookmarkFab.performClick() }
+            chipzActionFavorite.setOnClickListener { binding.resultFavorite.performClick() }
+            chipzActionShare.setOnClickListener { binding.resultShare.performClick() }
+        }
+
         // Unregister while the cast list is still attached. unregister() removes the scroll listener
         // from view.viewTreeObserver, which is a new one once the view is detached (as it is in
         // onDestroyView), so the window's observer would keep the listener and this whole page.
@@ -497,7 +507,7 @@ open class ResultFragmentPhone : BaseFragment<FragmentResultSwipeBinding>(
 
         // ===== ===== =====
 
-        binding.resultSearch.isGone = storedData.name.isBlank()
+        binding.resultSearch.isVisible = false
         binding.resultSearch.setOnClickListener {
             QuickSearchFragment.pushSearch(activity, storedData.name)
         }
@@ -583,13 +593,7 @@ open class ResultFragmentPhone : BaseFragment<FragmentResultSwipeBinding>(
                 }
             }
 
-            resultScroll.setOnScrollChangeListener(NestedScrollView.OnScrollChangeListener { _, _, scrollY, _, oldScrollY ->
-                val dy = scrollY - oldScrollY
-                if (dy > 0) { //check for scroll down
-                    binding.resultBookmarkFab.shrink()
-                } else if (dy < -5) {
-                    binding.resultBookmarkFab.extend()
-                }
+            resultScroll.setOnScrollChangeListener(NestedScrollView.OnScrollChangeListener { _, _, scrollY, _, _ ->
                 if (!isFullScreenPlayer && player.getIsPlaying()) {
                     if (scrollY > (resultBinding?.fragmentTrailer?.playerBackground?.height
                             ?: scrollY)
@@ -806,7 +810,9 @@ open class ResultFragmentPhone : BaseFragment<FragmentResultSwipeBinding>(
         }
 
         observeNullable(viewModel.favoriteStatus) { isFavorite ->
-            binding.resultFavorite.isVisible = isFavorite != null
+            // Favorite now lives in the action strip, not the top bar
+            binding.resultFavorite.isVisible = false
+            resultBinding?.chipzActionFavorite?.isVisible = isFavorite != null
             if (isFavorite == null) return@observeNullable
 
             val drawable = if (isFavorite) {
@@ -816,6 +822,20 @@ open class ResultFragmentPhone : BaseFragment<FragmentResultSwipeBinding>(
             }
 
             binding.resultFavorite.setImageResource(drawable)
+            resultBinding?.apply {
+                chipzActionFavoriteIcon.setImageResource(drawable)
+                val tint = ContextCompat.getColor(
+                    chipzActionFavoriteIcon.context,
+                    if (isFavorite) R.color.colorAccent else R.color.textColor
+                )
+                chipzActionFavoriteIcon.imageTintList = ColorStateList.valueOf(tint)
+                chipzActionFavoriteLabel.setTextColor(
+                    ContextCompat.getColor(
+                        chipzActionFavoriteLabel.context,
+                        if (isFavorite) R.color.colorAccent else R.color.chipzTextMuted
+                    )
+                )
+            }
         }
 
         observeNullable(viewModel.episodes) { episodes ->
@@ -1026,7 +1046,7 @@ open class ResultFragmentPhone : BaseFragment<FragmentResultSwipeBinding>(
                     }
 
                     binding.apply {
-                        resultSearch.isGone = d.title.isBlank()
+                        resultSearch.isVisible = false
                         resultSearch.setOnClickListener {
                             QuickSearchFragment.pushSearch(activity, d.title)
                         }
@@ -1051,11 +1071,9 @@ open class ResultFragmentPhone : BaseFragment<FragmentResultSwipeBinding>(
                                 logError(e)
                             }
                         }
+                        resultShare.isVisible = false
                         setUrl(d.url)
-                        resultBookmarkFab.apply {
-                            isVisible = true
-                            extend()
-                        }
+                        resultBookmarkFab.isVisible = false
                     }
                 }
 
@@ -1064,7 +1082,7 @@ open class ResultFragmentPhone : BaseFragment<FragmentResultSwipeBinding>(
                     resultErrorText.text = storedData.url.plus("\n") + data.errorString
                 }
 
-                binding.resultBookmarkFab.isVisible = data is Resource.Success
+                binding.resultBookmarkFab.isVisible = false
                 resultFinishLoading.isVisible = data is Resource.Success
 
                 resultLoading.isVisible = data is Resource.Loading
@@ -1277,7 +1295,30 @@ open class ResultFragmentPhone : BaseFragment<FragmentResultSwipeBinding>(
         }
 
         observe(viewModel.watchStatus) { watchType ->
+            // Sync the action strip bookmark column
+            resultBinding?.apply {
+                val active = watchType != WatchType.NONE
+                chipzActionBookmarkIcon.setImageResource(watchType.iconRes)
+                chipzActionBookmarkLabel.text = if (active) {
+                    chipzActionBookmarkLabel.context.getString(watchType.stringRes)
+                        .uppercase(java.util.Locale.ROOT)
+                } else {
+                    "DAFTAR SAYA"
+                }
+                val tint = ContextCompat.getColor(
+                    chipzActionBookmarkIcon.context,
+                    if (active) R.color.colorAccent else R.color.textColor
+                )
+                chipzActionBookmarkIcon.imageTintList = ColorStateList.valueOf(tint)
+                chipzActionBookmarkLabel.setTextColor(
+                    ContextCompat.getColor(
+                        chipzActionBookmarkLabel.context,
+                        if (active) R.color.colorAccent else R.color.chipzTextMuted
+                    )
+                )
+            }
             binding.resultBookmarkFab.apply {
+                isVisible = false
                 setText(watchType.stringRes)
                 if (watchType == WatchType.NONE) {
                     context?.colorFromAttribute(R.attr.white)

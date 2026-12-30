@@ -406,6 +406,26 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(
 
             builder.setContentView(binding.root)
             builder.show()
+            // Floating popover card styling (Phone only, TV untouched)
+            binding.root.setBackgroundResource(R.drawable.bg_chipz_popover_card)
+            builder.findViewById<View>(com.google.android.material.R.id.design_bottom_sheet)
+                ?.let { sheet ->
+                    sheet.setBackgroundColor(Color.TRANSPARENT)
+                    if (!isLayout(TV or EMULATOR)) {
+                        val metrics = resources.displayMetrics
+                        val marginPx = (16 * metrics.density).toInt()
+                        val lp = sheet.layoutParams
+                        (lp as? ViewGroup.MarginLayoutParams)?.setMargins(
+                            marginPx, 0, marginPx, marginPx
+                        )
+                        lp.height = (metrics.heightPixels * 0.72f).toInt()
+                        sheet.layoutParams = lp
+                        // Let the card content fill the floating sheet height
+                        binding.root.layoutParams = binding.root.layoutParams.apply {
+                            height = ViewGroup.LayoutParams.MATCH_PARENT
+                        }
+                    }
+                }
             builder.window?.setSoftInputMode(
                 WindowManager.LayoutParams.SOFT_INPUT_STATE_HIDDEN or
                     WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE
@@ -779,7 +799,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(
             homeMasterRecycler.setRecycledViewPool(ParentItemAdapter.sharedPool)
             homeMasterRecycler.adapter = homeMasterAdapter
 
-            homeApiFab.isVisible = isLayout(PHONE)
+            homeApiFab.isVisible = false
 
             homePreviewReloadProvider.setOnClickListener {
                 homeViewModel.loadAndCancel(
@@ -946,7 +966,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(
                                 distinct.randomOrNull()?.let { activity.loadSearchResult(it) }
                             }
 
-                            homeRandom.isVisible = isPhone && hasItems
+                            homeRandom.isVisible = false
                             homeRandom.setOnClickListener(randomClickListener)
                             homeRandomButtonTv.isVisible = !isPhone && hasItems
                             homeRandomButtonTv.setOnClickListener(randomClickListener)

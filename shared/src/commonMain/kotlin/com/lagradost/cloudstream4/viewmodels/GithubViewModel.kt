@@ -94,6 +94,44 @@ interface GithubRepository {
     ): String
 }
 
+/**
+ * Pure auto-update policy (no platform APIs) so it can be unit tested on the JVM.
+ *
+ * - Semver comparison prevents downgrade prompts (remote must be strictly newer).
+ * - A 6 hour cooldown is only armed after a *successful* release fetch, so a
+ *   network error / rate limit never locks out the next resume retry.
+ */
+object GithubUpdatePolicy {
+    const val AUTO_CHECK_COOLDOWN_MS: Long = 6L * 60L * 60L * 1000L
+    private val semverRegex = Regex("""(\d+)\.(\d+)\.(\d+)""")
+
+    fun parseSemver(raw: String): Triple<Int, Int, Int>? {
+        val match = semverRegex.find(raw) ?: return null
+        val major = match.groupValues[1].toIntOrNull() ?: return null
+        val minor = match.groupValues[2].toIntOrNull() ?: return null
+        val patch = match.groupValues[3].toIntOrNull() ?: return null
+        return Triple(major, minor, patch)
+    }
+
+    fun isRemoteVersionNewer(remote: String, local: String): Boolean {
+        val r = parseSemver(remote) ?: return false
+        val l = parseSemver(local) ?: return false
+        if (r.first != l.first) return r.first > l.first
+        if (r.second != l.second) return r.second > l.second
+        return r.third > l.third
+    }
+
+    fun shouldRunAutoCheck(
+        lastSuccessMs: Long,
+        nowMs: Long,
+        cooldownMs: Long = AUTO_CHECK_COOLDOWN_MS,
+    ): Boolean {
+        if (lastSuccessMs <= 0L) return true
+        if (nowMs < lastSuccessMs) return true
+        return (nowMs - lastSuccessMs) >= cooldownMs
+    }
+}
+
 /** The digest pair to verify that a file is correctly downloaded */
 data class DigestPair(
     val algorithm: String,
@@ -162,9 +200,13 @@ class GithubViewModel(
     val settings: AppSettings,
     val updater: AppUpdater,
     val repository: GithubRepository,
+    val currentTimeMs: () -> Long = { 0L },
 ) : ViewModel(), StateContainer<GithubState> by DefaultStateContainer(GithubState()),
     ActionHandler<GithubAction> {
     private val updateDispatcher = SingleActiveQuery(Dispatchers.IO)
+
+    /** Timestamp of the last successful auto/manual release fetch. */
+    private var lastAutoCheckSuccessMs: Long = 0L
 
     override fun onAction(action: GithubAction) {
         when (action) {
@@ -186,7 +228,14 @@ class GithubViewModel(
             }
 
             GithubAction.AutoSearchForUpdate -> {
-                if (!isDebug && settings.updates.showAppUpdates.get()) {
+                if (
+                    !isDebug &&
+                    settings.updates.showAppUpdates.get() &&
+                    GithubUpdatePolicy.shouldRunAutoCheck(
+                        lastAutoCheckSuccessMs,
+                        currentTimeMs()
+                    )
+                ) {
                     ioSafe {
                         searchForUpdate(prerelease = isPrerelease, fromUser = false)
                     }
@@ -290,8 +339,13 @@ class GithubViewModel(
             contentType = remoteContentType
         )
 
-        // If on stable, only check that the display name matches
-        if (!prerelease && (release.displayName == versionName || release.displayName.endsWith(versionName))) {
+        // Only arm the cooldown after a successful fetch: a network error or
+        // rate limit above throws before this point and stays retryable.
+        lastAutoCheckSuccessMs = currentTimeMs()
+
+        // If on stable, only prompt when the remote version is strictly newer
+        val remoteCandidate = release.displayName.ifBlank { release.tagName }
+        if (!prerelease && !GithubUpdatePolicy.isRemoteVersionNewer(remoteCandidate, versionName)) {
             updateState {
                 copy(dialog = baseDialog.copy(state = GithubUpdateDialogState.NoUpdateFound))
             }

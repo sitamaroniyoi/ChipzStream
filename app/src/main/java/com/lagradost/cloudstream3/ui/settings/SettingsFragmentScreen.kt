@@ -261,10 +261,12 @@ object SettingsFragmentScreen : Screen {
                         Text(
                             text = account.name,
                             style = MaterialTheme.typography.titleLarge,
+                            color = MaterialTheme.colorScheme.onBackground,
                         )
                         Text(
-                            text = stringResource(R.string.title_settings),
+                            text = "ChipzStream v${BuildConfig.VERSION_NAME} • ${stringResource(R.string.title_settings)}",
                             style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
                 }
