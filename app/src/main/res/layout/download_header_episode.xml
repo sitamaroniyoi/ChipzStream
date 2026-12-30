@@ -24,8 +24,8 @@
 <!--        android:layout_height="5dp"-->
 <!--        android:layout_gravity="bottom"-->
 <!--        android:layout_marginBottom="-1.5dp"-->
-<!--        android:progressBackgroundTint="?attr/white"-->
-<!--        android:progressTint="?attr/white"-->
+<!--        android:progressBackgroundTint="#33FFFFFF"-->
+<!--        android:progressTint="@color/colorAccent"-->
 <!--        tools:progress="50" />-->
 
     <LinearLayout

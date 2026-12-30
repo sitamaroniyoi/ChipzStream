@@ -92,7 +92,9 @@
                 android:layout_height="wrap_content"
                 android:layout_margin="10dp"
                 android:layout_weight="1"
+                android:background="@drawable/bg_chipz_card_surface"
                 android:orientation="vertical"
+                android:padding="14dp"
                 android:visibility="visible">
 
                 <TextView
@@ -348,6 +350,9 @@
             android:layout_marginBottom="30dp"
             android:text="@string/downloads_empty"
             android:gravity="center"
+            android:padding="24dp"
+            android:textColor="?attr/grayTextColor"
+            android:textSize="15sp"
             android:visibility="gone"
             tools:visibility="visible" />
     </FrameLayout>

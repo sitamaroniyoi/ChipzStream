@@ -17,6 +17,7 @@ import com.lagradost.cloudstream3.ui.BaseDiffCallback
 import com.lagradost.cloudstream3.ui.NoStateAdapter
 import com.lagradost.cloudstream3.ui.ViewHolderState
 import com.lagradost.cloudstream3.ui.newSharedPool
+import com.lagradost.cloudstream3.ui.quicksearch.QuickSearchFragment
 import com.lagradost.cloudstream3.ui.settings.Globals.PHONE
 import com.lagradost.cloudstream3.ui.settings.Globals.isLayout
 import com.lagradost.cloudstream3.utils.ImageLoader.loadImage
@@ -96,12 +97,21 @@ class ActorAdaptor(
                 }
 
                 itemView.setOnClickListener {
-                    inverted[item] = !isInverted
-                    this.onUpdateContent(holder, getItem(position), position)
+                    val queryName = if (!isInverted || item.voiceActor == null) {
+                        item.actor.name
+                    } else {
+                        item.voiceActor?.name ?: item.actor.name
+                    }
+                    if (queryName.isNotBlank()) {
+                        QuickSearchFragment.pushSearch(autoSearch = queryName)
+                    }
                 }
 
                 itemView.setOnLongClickListener {
-                    if (isLayout(PHONE)) {
+                    if (item.voiceActor != null && !item.voiceActor?.image.isNullOrBlank()) {
+                        inverted[item] = !isInverted
+                        this.onUpdateContent(holder, getItem(position), position)
+                    } else if (isLayout(PHONE)) {
                         Intent(Intent.ACTION_WEB_SEARCH).apply {
                             putExtra(SearchManager.QUERY, item.actor.name)
                         }.also { intent ->

@@ -21,7 +21,7 @@
     <item>
         <shape android:shape="rectangle">
             <corners android:radius="26dp" />
-            <solid android:color="@color/boxItemBackground" />
+            <solid android:color="@color/primaryGrayBackground" />
             <stroke
                 android:width="1dp"
                 android:color="@color/chipzBorderHairline" />

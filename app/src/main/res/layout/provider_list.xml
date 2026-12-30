@@ -21,7 +21,9 @@
             android:paddingEnd="20dp"
             android:textStyle="bold"
             android:textSize="20sp"
-            app:useMaterialThemeColors="false"
+            app:useMaterialThemeColors="true"
+            app:trackTint="@color/switch_track_chipz"
+            app:thumbTint="@color/white"
 
             android:textColor="?attr/textColor"
             tools:text="Search"

@@ -29,10 +29,20 @@
         android:layout_marginEnd="0dp"
         android:padding="12dp"
         tools:text="@string/continue_watching"
-        app:drawableRightCompat="@drawable/ic_baseline_arrow_forward_24"
-        app:drawableTint="?attr/white"
         android:background="?android:attr/selectableItemBackground"
         android:contentDescription="@string/home_more_info"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:clickable="false"
+            android:focusable="false"
+            android:importantForAccessibility="no"
+            android:paddingEnd="16dp"
+            android:text="@string/see_all"
+            android:textColor="@color/colorAccent"
+            android:textSize="13sp"
+            android:fontFamily="@font/google_sans" />
     </LinearLayout>
 
     <androidx.recyclerview.widget.RecyclerView

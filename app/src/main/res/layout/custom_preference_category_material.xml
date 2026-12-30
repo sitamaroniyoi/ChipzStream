@@ -41,6 +41,11 @@
             android:layout_height="wrap_content"
             android:layout_gravity="start"
             android:textAlignment="viewStart"
+            android:textColor="@color/colorAccent"
+            android:textSize="12.5sp"
+            android:textStyle="bold"
+            android:letterSpacing="0.04"
+            android:textAllCaps="true"
             style="@style/PreferenceCategoryTitleTextStyle"/>
 
         <TextView

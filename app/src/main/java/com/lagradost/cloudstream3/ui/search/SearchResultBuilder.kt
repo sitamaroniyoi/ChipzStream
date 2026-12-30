@@ -303,6 +303,11 @@ object SearchResultBuilder {
             }
         }
 
+        if (showTitle && episodeText != null && !episodeText.isVisible && card.apiName.isNotBlank()) {
+            episodeText.text = card.apiName
+            episodeText.isVisible = true
+        }
+
         // This is the logic for making the rounded corners more round on the top and bottom element
         // a bit dirty to do memory allocation, but it makes it more extensible and is easier to reason about
         // then a large if statement

@@ -33,7 +33,7 @@
                 android:layout_height="48dp"
                 android:layout_gravity="end|center_vertical"
                 android:layout_marginStart="10dp"
-                android:background="?selectableItemBackgroundBorderless"
+                android:background="@drawable/bg_chipz_circle_btn"
                 android:contentDescription="@string/change_providers_img_des"
                 android:src="@drawable/ic_mic"
                 app:tint="?attr/textColor"

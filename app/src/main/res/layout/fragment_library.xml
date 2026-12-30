@@ -15,6 +15,9 @@
         android:layout_gravity="center"
         android:layout_margin="30dp"
         android:gravity="center"
+        android:padding="24dp"
+        android:textColor="?attr/grayTextColor"
+        android:textSize="15sp"
         android:visibility="gone"
         tools:visibility="visible" />
 
@@ -59,7 +62,7 @@
 
             <FrameLayout
                 android:layout_width="match_parent"
-                android:layout_height="40dp"
+                android:layout_height="46dp"
                 android:layout_margin="10dp"
                 android:background="@drawable/search_background"
                 android:visibility="visible"

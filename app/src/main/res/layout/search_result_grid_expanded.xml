@@ -19,7 +19,7 @@
             android:id="@+id/background_card"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_margin="@dimen/chipz_card_spacing"
+            android:layout_margin="0dp"
             android:layout_marginBottom="2dp"
             android:elevation="0dp"
             app:cardBackgroundColor="?attr/primaryGrayBackground"
@@ -84,6 +84,7 @@
                 android:clickable="false"
                 android:focusableInTouchMode="false"
                 android:id="@+id/title_shadow"
+                android:src="@null"
                 android:layout_width="0dp"
                 android:layout_height="0dp"
                 tools:ignore="ContentDescription" />
@@ -95,23 +96,11 @@
                 android:layout_height="5dp"
                 android:layout_gravity="bottom"
                 android:layout_marginBottom="-1.5dp"
-                android:progressBackgroundTint="?attr/white"
-                android:progressTint="?attr/white"
+                android:progressBackgroundTint="#33FFFFFF"
+                android:progressTint="@color/colorAccent"
                 android:visibility="gone"
                 tools:progress="50"
                 tools:visibility="visible" />
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_gravity="bottom"
-                android:orientation="vertical"
-                android:paddingBottom="7dp">
-                <TextView
-                    android:id="@+id/episode_text"
-                    android:layout_width="wrap_content"
-                    style="@style/EpisodeTextButton"
-                    android:layout_gravity="center"/>
-            </LinearLayout>
         </androidx.cardview.widget.CardView>
     </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -122,16 +111,27 @@
         android:layout_gravity="bottom"
         android:ellipsize="end"
         android:gravity="start|bottom"
-        android:maxLines="2"
-        android:minLines="2"
+        android:maxLines="1"
         android:paddingStart="8dp"
-        android:paddingTop="5dp"
+        android:paddingTop="6dp"
         android:paddingEnd="8dp"
-        android:paddingBottom="6dp"
+        android:paddingBottom="0dp"
         android:textColor="?attr/textColor"
-        android:textSize="12sp"
+        android:textStyle="bold"
+        android:textSize="12.5sp"
         tools:text="The Perfect Run\nThe Perfect Run"
         android:lineSpacingExtra="1dp"
         android:fontFamily="@font/productsans_medium" />
+        <TextView
+            android:id="@+id/episode_text"
+            style="@style/EpisodeTextButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp"
+            android:paddingBottom="6dp"
+            android:visibility="gone" />
 
 </LinearLayout>

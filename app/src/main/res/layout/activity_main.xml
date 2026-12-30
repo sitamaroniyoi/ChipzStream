@@ -40,7 +40,7 @@
             android:id="@+id/nav_view"
             android:layout_height="@dimen/nav_view_height"
             android:layout_width="0dp"
-            app:labelVisibilityMode="unlabeled"
+            app:labelVisibilityMode="labeled"
             android:background="@drawable/bg_chipz_nav_dock"
 
             app:itemIconTint="@color/item_select_color"
@@ -52,7 +52,12 @@
             app:menu="@menu/bottom_nav_menu"
         app:elevation="0dp"
         app:itemActiveIndicatorStyle="@style/CustomBottomNavIndicator"
-        app:itemIconSize="22dp" />
+        app:itemIconSize="21dp"
+        app:itemPaddingTop="6dp"
+        app:itemPaddingBottom="6dp"
+        app:itemBackground="@drawable/bg_chipz_nav_item_selector"
+        app:itemTextAppearanceActive="@style/ChipzBottomNavTextActive"
+        app:itemTextAppearanceInactive="@style/ChipzBottomNavTextInactive" />
 
         <androidx.fragment.app.FragmentContainerView
             android:id="@+id/nav_host_fragment"

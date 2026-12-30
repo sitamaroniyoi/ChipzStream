@@ -7,10 +7,10 @@
     android:layout_width="wrap_content"
 
     android:layout_height="wrap_content"
-    android:layout_marginBottom="10dp"
+    android:layout_marginBottom="16dp"
     android:foreground="@drawable/outline_drawable"
     android:nextFocusRight="@id/download_button"
-    app:cardBackgroundColor="?attr/primaryGrayBackground"
+    app:cardBackgroundColor="@color/transparent"
 
     app:cardCornerRadius="@dimen/rounded_image_radius"
         app:cardElevation="0dp">
@@ -21,8 +21,7 @@
         android:layout_height="wrap_content"
         android:foreground="?android:attr/selectableItemBackgroundBorderless"
         android:orientation="vertical"
-        android:padding="10dp"
-        android:background="@drawable/bg_chipz_card_surface">
+        android:padding="0dp">
 
         <LinearLayout
             android:id="@+id/episode_lin_holder"
@@ -31,8 +30,8 @@
             android:orientation="horizontal">
             <!--app:cardCornerRadius="@dimen/roundedImageRadius"-->
             <androidx.cardview.widget.CardView
-                android:layout_width="126dp"
-                android:layout_height="72dp"
+                android:layout_width="120dp"
+                android:layout_height="68dp"
                 android:foreground="@drawable/outline_drawable"
         app:cardCornerRadius="@dimen/chipz_episode_thumb_radius"
         app:cardElevation="0dp">
@@ -112,6 +111,7 @@
                         android:layout_gravity="center_vertical"
                         android:textColor="?attr/textColor"
                         android:textStyle="bold"
+                        android:textSize="14.5sp"
                         tools:text="1. Jobless" />
                 </LinearLayout>
 
@@ -127,6 +127,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginEnd="10dp"
                         android:textColor="?attr/grayTextColor"
+                        android:textSize="12sp"
                         tools:text="Rated: 8.8" />
 
                     <TextView
@@ -135,6 +136,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginEnd="10dp"
                         android:textColor="?attr/grayTextColor"
+                        android:textSize="12sp"
                         tools:text="80min" />
 
                 </LinearLayout>
@@ -144,6 +146,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:textColor="?attr/grayTextColor"
+                        android:textSize="12sp"
                     tools:text="15 Apr 2024" />
 
             </LinearLayout>
@@ -163,9 +166,11 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:ellipsize="end"
-            android:maxLines="4"
-            android:paddingTop="10dp"
-            android:paddingBottom="10dp"
+            android:maxLines="3"
+            android:paddingTop="8dp"
+            android:paddingBottom="0dp"
+            android:textSize="12.5sp"
+            android:lineSpacingExtra="2dp"
             android:textColor="?attr/grayTextColor"
             tools:text="Jon and Daenerys arrive in Winterfell and are met with skepticism. Sam learns about the fate of his family. Cersei gives Euron the reward he aims for. Theon follows his heart. Jon and Daenerys arrive in Winterfell and are met with skepticism. Sam learns about the fate of his family. Cersei gives Euron the reward he aims for. Theon follows his heart." />
     </LinearLayout>

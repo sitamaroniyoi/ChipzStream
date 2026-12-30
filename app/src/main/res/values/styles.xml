@@ -73,6 +73,7 @@
         <item name="download_icon_scale">1.0</item>
 
         <item name="cpv_focusBorderColor">?attr/white</item>
+        <item name="materialSwitchStyle">@style/ChipzMaterialSwitchStyle</item>
     </style>
 
     <style name="AppThemeTvOverlay">
@@ -182,18 +183,19 @@
     </style>
     <style name="EpisodeTextButton" parent="@style/SearchBox">
         <item name="android:text">@string/episode_text</item>
-        <item name="android:background">@drawable/bg_chipz_badge_pill</item>
-        <item name="android:layout_margin">6dp</item>
-        <item name="android:paddingStart">6dp</item>
-        <item name="android:paddingEnd">6dp</item>
-        <item name="android:paddingTop">2dp</item>
-        <item name="android:paddingBottom">2dp</item>
-        <item name="android:textSize">10sp</item>
-        <item name="android:textStyle">bold</item>
+        <item name="android:background">@color/transparent</item>
+        <item name="android:layout_margin">0dp</item>
+        <item name="android:paddingStart">0dp</item>
+        <item name="android:paddingEnd">0dp</item>
+        <item name="android:paddingTop">0dp</item>
+        <item name="android:paddingBottom">0dp</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:textStyle">normal</item>
         <item name="android:fontFamily">@font/google_sans</item>
         <item name="android:minWidth">0dp</item>
-        <item name="android:textColor">@color/textColor</item>
-        <item name="textColor">@color/textColor</item>
+        <item name="android:textColor">@color/chipzTextMuted</item>
+        <item name="textColor">@color/chipzTextMuted</item>
+        <item name="android:gravity">start|center_vertical</item>
     </style>
 
     <!--<style name="RatingButton" parent="@style/SearchBox">
@@ -209,11 +211,11 @@
         <item name="drawableEndCompat">@drawable/kid_star_24px</item>
         <item name="android:background">@drawable/bg_chipz_badge_pill</item>
         <item name="android:layout_margin">6dp</item>
-        <item name="android:paddingStart">6dp</item>
-        <item name="android:paddingEnd">6dp</item>
-        <item name="android:paddingTop">2dp</item>
-        <item name="android:paddingBottom">2dp</item>
-        <item name="android:textSize">10sp</item>
+        <item name="android:paddingStart">7dp</item>
+        <item name="android:paddingEnd">7dp</item>
+        <item name="android:paddingTop">3dp</item>
+        <item name="android:paddingBottom">3dp</item>
+        <item name="android:textSize">10.5sp</item>
         <item name="android:textStyle">bold</item>
         <item name="android:fontFamily">@font/google_sans</item>
         <item name="android:textColor">@color/chipzRatingText</item>
@@ -624,9 +626,9 @@
         <item name="tabMode">scrollable</item>-->
         <item name="tabIndicatorColor">@color/colorAccent</item>
         <item name="tabIndicatorFullWidth">false</item>
-        <item name="tabIndicatorHeight">3dp</item>
+        <item name="tabIndicatorHeight">2.5dp</item>
         <item name="tabSelectedTextColor">@color/textColor</item>
-        <item name="tabTextColor">@color/grayTextColor</item>
+        <item name="tabTextColor">@color/chipzNavInactive</item>
         <item name="tabRippleColor">@color/chipzActivePillTint</item>
         <item name="tabTextAppearance">@style/TabNoCaps</item>
     </style>
@@ -799,22 +801,24 @@
     </style>
 
     <style name="WhiteButton" parent="NiceButton">
-        <item name="strokeColor">?attr/iconGrayBackground</item>
-        <item name="backgroundTint">?attr/colorPrimary</item>
-        <item name="iconTint">@color/chipzOnPrimary</item>
-        <item name="android:textColor">@color/chipzOnPrimary</item>
+        <item name="strokeColor">@color/transparent</item>
+        <item name="backgroundTint">@color/chipzCtaWhiteBg</item>
+        <item name="iconTint">@color/chipzCtaWhiteText</item>
+        <item name="android:textColor">@color/chipzCtaWhiteText</item>
         <item name="rippleColor">#33042422</item>
         <item name="cornerRadius">@dimen/rounded_button_radius</item>
-        <item name="android:minHeight">48dp</item>
+        <item name="android:minHeight">50dp</item>
         <item name="android:textAllCaps">false</item>
-        <item name="android:fontFamily">@font/google_sans</item>
-        <item name="fontFamily">@font/google_sans</item>
+        <item name="android:fontFamily">@font/productsans_bold</item>
+        <item name="fontFamily">@font/productsans_bold</item>
         <item name="android:textStyle">bold</item>
         <item name="android:letterSpacing">0.01</item>
         <item name="android:paddingStart">22dp</item>
         <item name="android:paddingEnd">22dp</item>
         <item name="elevation">0dp</item>
         <item name="strokeWidth">0dp</item>
+        <item name="textColor">@color/chipzCtaWhiteText</item>
+        <item name="android:textSize">14.5sp</item>
     </style>
     <!-- This is so shit, because android has no native way to either changing the layout (android:layout) or changing the layout_height for no reason.
     So the only way to shrink the buttons is by using insetTop+insetBottom along with the drawable.
@@ -1250,13 +1254,26 @@
         <item name="android:background">@color/playIconBackground</item>
     </style>
     <style name="CustomBottomNavIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
-        <item name="android:color">@color/chipzActivePillTint</item>
-        <item name="android:width">56dp</item>
-        <item name="android:height">32dp</item>
-        <item name="shapeAppearance">@style/ShapeAppearance.Chipz.Pill</item>
+        <item name="android:color">@color/transparent</item>
+        <item name="android:width">0dp</item>
+        <item name="android:height">0dp</item>
     </style>
     <style name="ShapeAppearance.Chipz.Pill" parent="ShapeAppearance.Material3.Corner.Full">
         <item name="cornerFamily">rounded</item>
         <item name="cornerSize">16dp</item>
+    </style>
+
+    <style name="ChipzMaterialSwitchStyle" parent="Widget.Material3.CompoundButton.Switch">
+        <item name="trackTint">@color/switch_track_chipz</item>
+        <item name="thumbTint">@color/white</item>
+    </style>
+    <style name="ChipzBottomNavTextActive" parent="TextAppearance.Material3.LabelSmall">
+        <item name="android:textSize">10sp</item>
+        <item name="android:fontFamily">@font/google_sans</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="ChipzBottomNavTextInactive" parent="TextAppearance.Material3.LabelSmall">
+        <item name="android:textSize">10sp</item>
+        <item name="android:fontFamily">@font/google_sans</item>
     </style>
 </resources>

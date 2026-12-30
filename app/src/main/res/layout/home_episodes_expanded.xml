@@ -4,8 +4,16 @@
         xmlns:app="http://schemas.android.com/apk/res-auto"
         android:orientation="vertical"
         android:layout_width="match_parent"
-        android:background="?attr/primaryGrayBackground"
+        android:background="@drawable/bg_chipz_bottom_sheet"
         android:layout_height="wrap_content">
+
+    <View
+        android:layout_width="36dp"
+        android:layout_height="4dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="8dp"
+        android:background="@drawable/bg_chipz_drag_handle"
+        android:importantForAccessibility="no" />
 
     <FrameLayout
             android:nextFocusDown="@id/home_expanded_recycler"
@@ -28,8 +36,9 @@
                     android:layout_marginEnd="10dp"
                     android:layout_gravity="start|center_vertical"
                     android:src="@drawable/ic_baseline_delete_outline_24"
-                    android:layout_width="30dp"
-                    android:layout_height="match_parent"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:padding="12dp"
                     android:contentDescription="@string/delete" />
 
             <TextView
@@ -53,5 +62,6 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:id="@+id/home_expanded_recycler"
+            android:background="?attr/primaryBlackBackground"
             tools:listitem="@layout/search_result_grid" />
 </LinearLayout>

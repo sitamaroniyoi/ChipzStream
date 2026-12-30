@@ -64,6 +64,7 @@
     <string name="popup_resume_download">Lanjutkan unduhan</string>
     <string name="popup_pause_download">Jeda unduhan</string>
     <string name="home_more_info">Lebih banyak info</string>
+    <string name="see_all">Lihat semua →</string>
     <string name="home_expanded_hide">Sembunyikan</string>
     <string name="home_play">Putar</string>
     <string name="home_info">Detail</string>
@@ -249,6 +250,13 @@
     <string name="resize_zoom">Zoom</string>
     <string name="legal_notice">Disclaimer</string>
     <string name="category_general">Umum</string>
+    <string name="settings_general_summary">Bahasa, unduhan, dan perilaku aplikasi</string>
+    <string name="settings_player_summary">Pemutaran, subtitle, dan kualitas</string>
+    <string name="settings_providers_summary">Sumber untuk pencarian dan pemutaran</string>
+    <string name="settings_extensions_summary">Plugin dan repositori terpasang</string>
+    <string name="settings_ui_summary">Tema, tata letak, dan opsi poster</string>
+    <string name="settings_updates_summary">Versi aplikasi dan cek pembaruan</string>
+    <string name="settings_account_summary">Akun, sinkronisasi, dan kredit</string>
     <string name="random_button_settings">Tombol Acak</string>
     <string name="random_button_settings_desc">Tampilkan tombol acak di Beranda dan Pustaka</string>
     <string name="provider_lang_settings">Bahasa ekstensi</string>
@@ -484,7 +492,7 @@
     <string name="browser">Peramban</string>
     <string name="select_library">Pilih pustaka</string>
     <string name="empty_library_no_accounts_message">Yahh daftar pustaka kamu kosong :( \nMasuk ke akun pustaka atau tambah perlihatkan ke lokal pustaka kamu.</string>
-    <string name="library">Koleksi</string>
+    <string name="library">Daftar</string>
     <string name="sort_by">Urutkan berdasarkan</string>
     <string name="sort">Urutkan</string>
     <string name="sort_rating_asc">Peringkat (Rendah ke Tinggi)</string>

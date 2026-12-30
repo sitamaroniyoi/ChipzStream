@@ -44,17 +44,17 @@
             android:nextFocusRight="@id/speed_plus"
             android:nextFocusUp="@id/speed_bar"
             android:nextFocusDown="@id/speed_125"
-            android:progressTint="?attr/white"
+            android:progressTint="@color/colorPrimary"
             android:stepSize="0.05"
-            android:thumbTint="?attr/white"
+            android:thumbTint="@color/colorAccent"
             android:value="1.0"
             android:valueFrom="0.1"
             android:valueTo="2.0"
             app:labelStyle="@style/BlackLabel"
-            app:thumbColor="?attr/white"
+            app:thumbColor="@color/colorAccent"
             app:tickVisible="false"
-            app:trackColorActive="?attr/white"
-            app:trackColorInactive="?attr/primaryGrayBackground">
+            app:trackColorActive="@color/colorPrimary"
+            app:trackColorInactive="@color/chipzBorderHairline">
 
             <requestFocus />
         </com.google.android.material.slider.Slider>

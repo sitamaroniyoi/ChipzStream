@@ -52,7 +52,7 @@
                         android:layout_gravity="start|center_vertical"
                         android:layout_weight="1"
                         android:textColor="?attr/textColor"
-                        android:textSize="16sp"
+                        android:textSize="17sp"
                         android:textStyle="bold"
                         tools:text="The Perfect Run" />
 

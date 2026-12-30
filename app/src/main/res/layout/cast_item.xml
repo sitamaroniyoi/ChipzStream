@@ -26,14 +26,15 @@
 
             <androidx.cardview.widget.CardView
                 android:id="@+id/voice_actor_image_holder"
-                android:layout_width="70dp"
-                android:layout_height="70dp"
+                android:layout_width="@dimen/chipz_cast_avatar_size"
+                android:layout_height="@dimen/chipz_cast_avatar_size"
                 android:layout_gravity="end|bottom"
                 android:layout_marginStart="10dp"
                 android:layout_marginTop="5dp"
                 android:alpha="0.2"
                 android:foreground="@drawable/outline_drawable"
-                app:cardCornerRadius="35dp">
+                app:cardCornerRadius="32dp"
+                app:cardElevation="0dp">
 
                 <ImageView
                     android:id="@+id/voice_actor_image"
@@ -41,25 +42,24 @@
 
                     android:layout_height="match_parent"
                     android:contentDescription="@string/episode_poster_img_des"
-                    android:foreground="@drawable/outline_big_35_gray"
-                    android:scaleType="centerCrop"
+                        android:scaleType="centerCrop"
                     tools:src="@drawable/profile_bg_blue" />
             </androidx.cardview.widget.CardView>
 
             <androidx.cardview.widget.CardView
                 android:id="@+id/voice_actor_image_holder2"
-                android:layout_width="70dp"
-                android:layout_height="70dp"
+                android:layout_width="@dimen/chipz_cast_avatar_size"
+                android:layout_height="@dimen/chipz_cast_avatar_size"
                 android:foreground="@drawable/outline_drawable"
-                app:cardCornerRadius="35dp">
+                app:cardCornerRadius="32dp"
+                app:cardElevation="0dp">
 
                 <ImageView
                     android:id="@+id/actor_image"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:contentDescription="@string/episode_poster_img_des"
-                    android:foreground="@drawable/outline_big_35_gray"
-                    android:scaleType="centerCrop"
+                        android:scaleType="centerCrop"
                     tools:src="@drawable/example_poster" />
 
             </androidx.cardview.widget.CardView>
@@ -81,7 +81,10 @@
                 android:gravity="center_horizontal"
                 android:textColor="?attr/textColor"
                 android:textStyle="bold"
-                tools:text="Ackerman, Mikasa" />
+                tools:text="Ackerman, Mikasa" android:maxLines="2"
+                android:ellipsize="end"
+                android:textSize="12sp"
+                />
 
             <TextView
                 android:id="@+id/voice_actor_name"
@@ -89,7 +92,10 @@
                 android:layout_height="wrap_content"
                 android:gravity="center_horizontal"
                 android:textColor="?attr/grayTextColor"
-                tools:text="voiceactor" />
+                tools:text="voiceactor" android:maxLines="1"
+                android:ellipsize="end"
+                android:textSize="10.5sp"
+                />
 
             <TextView
                 android:id="@+id/actor_extra"
@@ -97,7 +103,10 @@
                 android:layout_height="wrap_content"
                 android:gravity="center_horizontal"
                 android:textColor="?attr/grayTextColor"
-                tools:text="Main" />
+                tools:text="Main" android:maxLines="1"
+                android:ellipsize="end"
+                android:textSize="10.5sp"
+                />
 
         </LinearLayout>
 
