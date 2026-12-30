@@ -216,6 +216,7 @@ object ChipzSeed {
                         .putStringSet("prefer_media_type_key_2", mutableSetOf(TvType.NSFW.ordinal.toString()))
                         .apply()
                     DataStoreHelper.homePreference = listOf(TvType.NSFW)
+                    ensureDefaultHome(listOf("JavGuru", "JavSubId"), fallbackType = TvType.NSFW)
                 }
                 accountName.equals("Livestreaming", ignoreCase = true) -> {
                     prefs.edit()
@@ -223,7 +224,10 @@ object ChipzSeed {
                         .putStringSet("prefer_media_type_key_2", mutableSetOf(TvType.Live.ordinal.toString()))
                         .apply()
                     DataStoreHelper.homePreference = listOf(TvType.Live)
-                    ensureDefaultHome(listOf("IndoTV", "IPTV"))
+                    ensureDefaultHome(
+                        listOf("Indo IPTV", "IPTV Indonesia", "IndoTV", "IPTV"),
+                        fallbackType = TvType.Live
+                    )
                 }
                 else -> {
                     prefs.edit()
@@ -231,20 +235,37 @@ object ChipzSeed {
                         .putStringSet("prefer_media_type_key_2", familyMediaTypes())
                         .apply()
                     DataStoreHelper.homePreference = familyTvTypes()
-                    ensureDefaultHome(listOf("Idlix", "Dutamovie"))
+                    ensureDefaultHome(
+                        listOf("Idlix", "Dutamovie", "LayarKaca"),
+                        fallbackType = TvType.Movie
+                    )
                 }
             }
         } catch (_: Throwable) {
         }
     }
 
-    private fun ensureDefaultHome(preferredOrder: List<String>) {
+    private fun ensureDefaultHome(
+        preferredOrder: List<String>,
+        fallbackType: TvType? = null
+    ) {
         val current = DataStoreHelper.currentHomePage
         if (!current.isNullOrBlank() && current != "None") return
-        val available = com.lagradost.cloudstream3.APIHolder.apis.withLock {
-            com.lagradost.cloudstream3.APIHolder.apis.map { it.name }.toSet()
+        val apis = com.lagradost.cloudstream3.APIHolder.apis.withLock {
+            com.lagradost.cloudstream3.APIHolder.apis.toList()
         }
-        val pick = preferredOrder.firstOrNull { it in available } ?: return
+        val preferredPick = preferredOrder.firstNotNullOfOrNull { target ->
+            apis.firstOrNull { it.name.equals(target, ignoreCase = true) }?.name
+        }
+        val fallbackPick = if (preferredPick == null && fallbackType != null) {
+            apis.firstOrNull {
+                fallbackType in it.supportedTypes &&
+                    (fallbackType == TvType.NSFW || TvType.NSFW !in it.supportedTypes)
+            }?.name
+        } else {
+            null
+        }
+        val pick = preferredPick ?: fallbackPick ?: return
         DataStoreHelper.currentHomePage = pick
     }
 }

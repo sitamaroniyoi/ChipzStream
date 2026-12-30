@@ -519,16 +519,17 @@ class HomeParentItemAdapterPreview(
                 return
             }
             container.isVisible = true
+            val density = container.resources.displayMetrics.density
+            val activeW = (18 * density).toInt()
+            val inactiveW = (6 * density).toInt()
+            val dotH = (5 * density).toInt()
+            val gap = (5 * density).toInt()
             val activeDot = ((activeIndex % count) + count) % count
             if (container.childCount != count) {
                 container.removeAllViews()
-                val gap = (5 * container.resources.displayMetrics.density).toInt()
                 repeat(count) {
                     val dot = View(container.context).apply {
-                        layoutParams = LinearLayout.LayoutParams(
-                            LinearLayout.LayoutParams.WRAP_CONTENT,
-                            LinearLayout.LayoutParams.WRAP_CONTENT
-                        ).apply {
+                        layoutParams = LinearLayout.LayoutParams(inactiveW, dotH).apply {
                             marginStart = gap / 2
                             marginEnd = gap / 2
                         }
@@ -538,9 +539,15 @@ class HomeParentItemAdapterPreview(
             }
             for (i in 0 until count) {
                 val dot = container.getChildAt(i)
+                val lp = (dot.layoutParams as? LinearLayout.LayoutParams)
+                    ?: LinearLayout.LayoutParams(inactiveW, dotH)
+                lp.width = if (i == activeDot) activeW else inactiveW
+                lp.height = dotH
+                lp.marginStart = gap / 2
+                lp.marginEnd = gap / 2
+                dot.layoutParams = lp
                 val res = if (i == activeDot) R.drawable.bg_chipz_dot_active else R.drawable.bg_chipz_dot_inactive
                 dot.setBackgroundResource(res)
-                dot.requestLayout()
             }
         }
 

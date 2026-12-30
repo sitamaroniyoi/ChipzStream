@@ -989,7 +989,7 @@ open class ResultFragmentPhone : BaseFragment<FragmentResultSwipeBinding>(
                         }
                     }
                     resultPosterBackground.loadImage(
-                        d.posterBackgroundImage,
+                        d.posterBackgroundImage ?: d.posterImage,
                         headers = d.posterHeaders
                     ) {
                         error {
