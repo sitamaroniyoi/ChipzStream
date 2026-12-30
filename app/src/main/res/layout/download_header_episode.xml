@@ -11,8 +11,11 @@
     android:foreground="@drawable/outline_drawable"
     android:focusable="true"
     android:nextFocusRight="@id/download_button"
-    app:cardBackgroundColor="?attr/boxItemBackground"
-    app:cardCornerRadius="@dimen/rounded_image_radius">
+    app:cardBackgroundColor="@color/primaryGrayBackground"
+    app:cardCornerRadius="@dimen/rounded_image_radius"
+        android:background="@drawable/bg_chipz_card_surface"
+        app:cardElevation="0dp"
+        android:layout_marginBottom="8dp">
 
 <!--    <androidx.core.widget.ContentLoadingProgressBar-->
 <!--        android:id="@+id/download_header_episode_progress"-->
@@ -33,7 +36,9 @@
         <!--app:cardCornerRadius="@dimen/roundedImageRadius"-->
         <androidx.cardview.widget.CardView
             android:layout_width="70dp"
-            android:layout_height="104dp">
+            android:layout_height="104dp"
+        app:cardCornerRadius="@dimen/chipz_episode_thumb_radius"
+        app:cardElevation="0dp">
 
             <ImageView
                 android:id="@+id/download_header_poster"

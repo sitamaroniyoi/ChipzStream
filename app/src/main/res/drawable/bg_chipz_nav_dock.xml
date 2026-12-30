@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Top 1dp hairline border -->
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/chipzBorderHairline" />
+            <corners
+                android:topLeftRadius="22dp"
+                android:topRightRadius="22dp" />
+        </shape>
+    </item>
+    <!-- Translucent obsidian dock body inset 1dp from top -->
+    <item android:top="1dp">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/chipzNavDockBg" />
+            <corners
+                android:topLeftRadius="21dp"
+                android:topRightRadius="21dp" />
+        </shape>
+    </item>
+</layer-list>

@@ -2,7 +2,7 @@
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:background="?attr/primaryGrayBackground"
+    android:background="?attr/primaryBlackBackground"
     android:layout_height="match_parent">
 
     <ImageView
@@ -54,9 +54,15 @@
             android:paddingHorizontal="30dp"
             android:paddingBottom="10dp"
             android:textColor="?attr/white"
-            android:textSize="17sp"
+            android:textSize="26sp"
             android:textStyle="bold"
-            tools:text="The Perfect Run" />
+            tools:text="The Perfect Run"
+        android:fontFamily="@font/productsans_bold"
+        android:maxLines="2"
+        android:ellipsize="end"
+        android:letterSpacing="-0.01"
+        android:layout_marginStart="24dp"
+        android:layout_marginEnd="24dp" />
         <!--<TextView
             android:paddingStart="30dp"
             android:paddingEnd="30dp"

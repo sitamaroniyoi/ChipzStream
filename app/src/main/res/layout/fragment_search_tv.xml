@@ -6,7 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:layout_marginTop="@dimen/navbar_height"
-    android:background="?attr/primaryGrayBackground"
+    android:background="?attr/primaryBlackBackground"
     tools:context=".ui.search.SearchFragment">
 
     <LinearLayout
@@ -20,7 +20,7 @@
         android:layout_marginStart="@dimen/navbar_width"
         android:orientation="vertical"
         android:paddingBottom="10dp"
-        android:background="?attr/primaryGrayBackground">
+        android:background="?attr/primaryBlackBackground">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -30,18 +30,19 @@
 
             <ImageView
                 android:id="@+id/voice_search"
-                android:layout_width="25dp"
-                android:layout_height="25dp"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
                 android:layout_gravity="end|center_vertical"
                 android:layout_marginStart="10dp"
                 android:background="?selectableItemBackgroundBorderless"
                 android:contentDescription="@string/change_providers_img_des"
                 android:src="@drawable/ic_mic"
-                app:tint="?attr/textColor" />
+                app:tint="?attr/textColor"
+        android:padding="12dp" />
 
             <FrameLayout
                 android:layout_width="match_parent"
-                android:layout_height="40dp"
+                android:layout_height="48dp"
                 android:layout_margin="10dp"
                 android:background="@drawable/search_background"
                 android:visibility="visible">
@@ -97,8 +98,8 @@
 
                 <ImageView
                     android:id="@+id/search_filter"
-                    android:layout_width="25dp"
-                    android:layout_height="25dp"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
                     android:layout_gravity="end|center_vertical"
 
                     android:layout_margin="10dp"
@@ -110,7 +111,8 @@
                     android:nextFocusDown="@id/tvtypes_chips_scroll"
                     android:tag = "@string/tv_no_focus_tag"
                     android:src="@drawable/ic_baseline_tune_24"
-                    app:tint="?attr/textColor" />
+                    app:tint="?attr/textColor"
+        android:padding="12dp" />
             </FrameLayout>
         </LinearLayout>
 
@@ -170,7 +172,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="100dp"
         android:layout_marginStart="@dimen/navbar_width"
-        android:background="?attr/primaryGrayBackground"
+        android:background="?attr/primaryBlackBackground"
         android:elevation="8dp"
         android:descendantFocusability="afterDescendants"
         android:nextFocusLeft="@id/navigation_search"

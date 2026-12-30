@@ -4,7 +4,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/library_root"
-    android:background="?attr/primaryGrayBackground"
+    android:background="?attr/primaryBlackBackground"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
@@ -22,7 +22,8 @@
         android:id="@+id/search_bar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="?attr/primaryGrayBackground">
+        android:background="?attr/primaryBlackBackground"
+        app:elevation="0dp">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -32,24 +33,25 @@
 
             <ImageView
                 android:id="@+id/provider_selector"
-                android:layout_width="25dp"
-                android:layout_height="25dp"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
                 android:layout_gravity="end|center_vertical"
                 android:layout_marginStart="10dp"
                 android:background="?selectableItemBackgroundBorderless"
                 android:contentDescription="@string/change_providers_img_des"
                 android:src="@drawable/ic_baseline_extension_24"
-                app:tint="?attr/textColor" />
+                app:tint="?attr/textColor"
+        android:padding="12dp" />
 
             <ImageView
                 android:id="@+id/library_sort"
-                android:layout_width="45dp"
-                android:layout_height="45dp"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
                 android:layout_gravity="end|center_vertical"
                 android:layout_marginStart="10dp"
                 android:background="?selectableItemBackgroundBorderless"
                 android:contentDescription="@string/change_providers_img_des"
-                android:padding="5dp"
+                android:padding="12dp"
                 android:src="@drawable/ic_baseline_sort_24"
                 android:visibility="gone"
                 app:tint="?attr/textColor"
@@ -194,7 +196,7 @@
         android:layout_width="match_parent"
         android:layout_height="40dp"
         android:layout_gravity="bottom"
-        android:background="?attr/primaryGrayBackground"
+        android:background="?attr/primaryBlackBackground"
         android:focusable="true"
         android:paddingHorizontal="5dp"
         app:layout_scrollFlags="noScroll"

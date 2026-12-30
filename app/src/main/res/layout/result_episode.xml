@@ -5,15 +5,15 @@
     android:id="@+id/episode_holder"
 
     android:layout_width="match_parent"
-    android:layout_height="50dp"
-    android:layout_marginBottom="5dp"
+    android:layout_height="56dp"
+    android:layout_marginBottom="8dp"
 
     android:nextFocusRight="@id/download_button"
-    app:cardBackgroundColor="@color/transparent"
+    app:cardBackgroundColor="@color/primaryGrayBackground"
     app:cardCornerRadius="@dimen/rounded_image_radius"
     app:cardElevation="0dp"
     android:foreground="@drawable/outline_drawable"
-    >
+        android:background="@drawable/bg_chipz_card_surface">
     <!--
         android:nextFocusLeft="@id/result_episode_download"
         -->

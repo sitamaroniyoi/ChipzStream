@@ -6,7 +6,8 @@
     android:layout_width="match_parent"
 
     android:layout_height="match_parent"
-    tools:context=".ui.home.HomeFragment">
+    tools:context=".ui.home.HomeFragment"
+        android:background="?attr/primaryBlackBackground">
 
 
     <FrameLayout
@@ -45,8 +46,8 @@
                     android:layout_marginStart="10dp"
                     android:layout_marginTop="10dp"
                     android:layout_marginEnd="10dp"
-                    android:alpha="0.25"
-                    app:cardBackgroundColor="@color/grayShimmer"
+                    android:alpha="1"
+                    app:cardBackgroundColor="@color/chipzShimmerBase"
                     app:cardCornerRadius="@dimen/rounded_image_radius" />
 
                 <LinearLayout

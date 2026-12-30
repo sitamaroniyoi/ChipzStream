@@ -3,7 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:background="?attr/primaryGrayBackground"
+    android:background="?attr/primaryBlackBackground"
     android:layout_height="match_parent">
 
     <com.lagradost.cloudstream3.utils.PercentageCropImageView
@@ -13,6 +13,12 @@
         android:scaleType="matrix"
         app:cropYCenterOffsetPct="0.20"
         tools:src="@drawable/example_poster" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/bg_chipz_hero_side_vignette"
+        android:importantForAccessibility="no" />
 
     <View
         android:id="@+id/title_shadow"

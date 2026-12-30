@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="colorPrimary">#14b8a6</color>
+    <color name="colorPrimary">#14B8A6</color>
     <color name="colorPrimarySecond">@color/colorPrimary</color>
-    <color name="colorSearch">#16203a</color> <!--#3444D1 @color/itemBackground-->
-    <color name="colorOngoing">#F53B66</color> <!--FF8181-->
-    <color name="colorPrimaryDark">#0a0f1e</color>
-    <color name="colorAccent">#2dd4bf</color> <!-- 818fff-->
+    <color name="colorSearch">#16213A</color>
+    <color name="colorOngoing">#F43F5E</color> <!--FF8181-->
+    <color name="colorPrimaryDark">#070B14</color>
+    <color name="colorAccent">#2DD4BF</color> <!-- 818fff-->
 
-    <color name="primaryGrayBackground">#16203a</color> <!--0f0f10 0E0E10 303135 2B2C30-->
-    <color name="primaryBlackBackground">#0a0f1e</color> <!--1C1C20 191a1f 19181E 202125 1C1C20-->
-    <color name="iconGrayBackground">#cc16203a</color> <!--141419 202125-->
-    <color name="boxItemBackground">#cc16203a</color> <!-- 17171B 1B1B20-->
+    <color name="primaryGrayBackground">#0E1525</color> <!--0f0f10 0E0E10 303135 2B2C30-->
+    <color name="primaryBlackBackground">#070B14</color> <!--1C1C20 191a1f 19181E 202125 1C1C20-->
+    <color name="iconGrayBackground">#CC0E1525</color> <!--141419 202125-->
+    <color name="boxItemBackground">#131C31</color> <!-- 17171B 1B1B20-->
 
-    <color name="textColor">#f2f5ff</color> <!--FFF-->
-    <color name="grayTextColor">#a8b3cf</color> <!-- 5e5f62-->
-    <color name="grayShimmer">#DCDCDC</color> <!-- 5e5f62-->
+    <color name="textColor">#F3F7FF</color> <!--FFF-->
+    <color name="grayTextColor">#94A3B8</color> <!-- 5e5f62-->
+    <color name="grayShimmer">#1E2C47</color> <!-- 5e5f62-->
 
     <color name="searchColorTransparent">#1AFFFFFF</color> <!--DADADA-->
     <color name="transparent">#00000000</color>
@@ -29,14 +29,14 @@
 
     <color name="progressBackgroundColor">#1AFFFFFF</color>
 
-    <color name="dubColorText">#121950</color> <!--3b65f5 f18c82 8294F1-->
+    <color name="dubColorText">#042422</color> <!--3b65f5 f18c82 8294F1-->
     <color name="amoledModeLight">#121213</color>
 
-    <color name="dubColorBg">#14b8a6</color>
-    <color name="subColorText">#571711</color> <!--F53B66 FA3D79-->
-    <color name="subColorBg">#F53B66</color>
-    <color name="typeColorText">#BEC8FF</color>
-    <color name="typeColorBg">#0f766e</color>
+    <color name="dubColorBg">#14B8A6</color>
+    <color name="subColorText">#FFF1F2</color> <!--F53B66 FA3D79-->
+    <color name="subColorBg">#F43F5E</color>
+    <color name="typeColorText">#5EEAD4</color>
+    <color name="typeColorBg">#0F2937</color>
 
     <!--
     <color name="ratingColor">#4C3115</color>
@@ -49,16 +49,37 @@
     <color name="video_button_ripple">#32FFFFFF</color>
 
     <color name="black_overlay">#66000000</color>
-    <color name="darkBarTransparent">#C0121212</color>
+    <color name="darkBarTransparent">#CC070B14</color>
     <color name="skipOpTransparent">#4D121212</color>
-    <color name="darkBar">#0a0f1e</color>
+    <color name="darkBar">#070B14</color>
     <color name="videoProgress">#66B5B5B5</color> <!--66B5B5B5-->
     <!--<color name="videoCache">#663D50FA</color>--> <!--66B5B5B5-->
 
-    <color name="iconColor">#a8b3cf</color>
+    <color name="iconColor">#8EA0BD</color>
 
     <!-- <color name="usedStorageColor">?attr/white</color>#fff-->
     <!-- <color name="freeStorageColor">?attr/grayTextColor</color> #676767-->
+
+    <!-- New ChipzStream Semantic Design Tokens -->
+    <color name="chipzOnPrimary">#042422</color>
+    <color name="chipzSurfaceElevated">#151F35</color>
+    <color name="chipzBorderHairline">#1F2D4A</color>
+    <color name="chipzBorderSubtle">#26FFFFFF</color>
+    <color name="chipzNavDockBg">#F50D1424</color>
+    <color name="chipzNavRailBg">#EB0B1120</color>
+    <color name="chipzPillBg">#CC070B14</color>
+    <color name="chipzBadgeBg">#EB070B14</color>
+    <color name="chipzBadgeBorder">#24324F</color>
+    <color name="chipzActivePillTint">#2614B8A6</color>
+    <color name="chipzFocusFillTint">#1A2DD4BF</color>
+    <color name="chipzSearchFocusedBg">#18243E</color>
+    <color name="chipzNavInactive">#7E90AE</color>
+    <color name="chipzChipUncheckedText">#CBD5E1</color>
+    <color name="chipzDragHandle">#334155</color>
+    <color name="chipzShimmerBase">#131C31</color>
+    <color name="chipzShimmerHighlight">#1E2C47</color>
+    <color name="chipzRatingText">#FBBF24</color>
+    <color name="chipzSubBadgeText">#FB7185</color>
 
     <!--Light Mode -->
     <color name="lightPrimaryGrayBackground">#f1f1f1</color>

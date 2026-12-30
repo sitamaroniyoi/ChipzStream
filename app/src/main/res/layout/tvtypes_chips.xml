@@ -3,12 +3,14 @@
     style="@style/ChipParent"
     android:layout_height="wrap_content"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:paddingStart="8dp"
-    android:paddingEnd="8dp"
+    android:paddingStart="16dp"
+    android:paddingEnd="16dp"
     android:id="@+id/home_select_group"
     android:descendantFocusability="afterDescendants"
     app:singleSelection="false"
-    xmlns:android="http://schemas.android.com/apk/res/android">
+    xmlns:android="http://schemas.android.com/apk/res/android"
+        app:chipSpacingHorizontal="8dp"
+        app:chipSpacingVertical="8dp">
 
     <com.google.android.material.chip.Chip
         android:id="@+id/home_select_movies"

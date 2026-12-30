@@ -37,6 +37,12 @@ https://developer.android.com/design/ui/tv/samples/jet-fit
             app:cropYCenterOffsetPct="0.20"
             tools:src="@drawable/profile_bg_dark_blue" />
 
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="275dp"
+            android:background="@drawable/bg_chipz_hero_side_vignette"
+            android:importantForAccessibility="no" />
+
         <ImageView
             android:layout_marginBottom="-1dp"
             android:layout_width="match_parent"

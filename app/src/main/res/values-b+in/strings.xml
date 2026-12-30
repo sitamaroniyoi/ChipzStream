@@ -22,15 +22,15 @@
     <string name="title_home">Beranda</string>
     <string name="title_search">Cari</string>
     <string name="title_downloads">Unduhan</string>
-    <string name="title_settings">Pengaturan</string>
-    <string name="search_hint">Cari…</string>
+    <string name="title_settings">Setelan</string>
+    <string name="search_hint">Cari film, series, anime</string>
     <string name="search_hint_site" formatted="true">Cari %s…</string>
     <string name="no_data">Tidak Ada Data</string>
     <string name="episode_more_options_des">Opsi Lainnya</string>
     <string name="next_episode">Episode selanjutnya</string>
     <string name="result_tags">Genre</string>
     <string name="result_share">Bagikan</string>
-    <string name="result_open_in_browser">Buka di Peramban</string>
+    <string name="result_open_in_browser">Buka di browser</string>
     <string name="skip_loading">Lewati Pemuatan</string>
     <string name="loading">Memuat…</string>
     <string name="type_watching">Sedang Ditonton</string>
@@ -41,9 +41,9 @@
     <string name="type_re_watching">Ditonton Ulang</string>
     <string name="play_movie_button">Putar Film</string>
     <string name="play_torrent_button">Stream Torrent</string>
-    <string name="pick_source">Sumber</string>
+    <string name="pick_source">Pilih sumber</string>
     <string name="pick_subtitle">Subtitel</string>
-    <string name="reload_error">Coba ulang koneksi…</string>
+    <string name="reload_error">Coba lagi</string>
     <string name="go_back">Kembali</string>
     <string name="play_episode">Putar Episode</string>
     <!--<string name="need_storage">Allow to download episodes</string>-->
@@ -66,7 +66,7 @@
     <string name="home_more_info">Lebih banyak info</string>
     <string name="home_expanded_hide">Sembunyikan</string>
     <string name="home_play">Putar</string>
-    <string name="home_info">Info</string>
+    <string name="home_info">Detail</string>
     <string name="filter_bookmarks">Filter Markah</string>
     <string name="error_bookmarks_text">Markah</string>
     <string name="action_remove_from_bookmarks">Hapus</string>
@@ -94,7 +94,7 @@
     <string name="subs_download_languages">Unduh Bahasa</string>
     <string name="subs_hold_to_reset_to_default">Tahan untuk mengatur ulang ke bawaan</string>
     <string name="subs_import_text" formatted="true">Impor fonta dengan meletakkan mereka di %s</string>
-    <string name="continue_watching">Lanjutkan Menonton</string>
+    <string name="continue_watching">Lanjut Tonton</string>
     <string name="action_remove_watching">Hapus</string>
     <string name="action_open_watching">Lebih banyak info</string>
     <string name="action_open_play">@string/home_play</string>
@@ -135,8 +135,8 @@
     <string name="backup_failed">Izin penyimpanan tidak ditemukan, mohon coba lagi.</string>
     <string name="backup_failed_error_format">Gagal mencadangkan %s</string>
     <string name="search">Cari</string>
-    <string name="category_account">Akun dan Keamanan</string>
-    <string name="category_updates">Update dan Cadangan</string>
+    <string name="category_account">Akun</string>
+    <string name="category_updates">Pembaruan</string>
     <string name="settings_info">Info</string>
     <string name="advanced_search">Pencarian Lanjutan</string>
     <string name="advanced_search_des">Memberikan hasil pencarian yang dipisahkan berdasarkan penyedia</string>
@@ -254,7 +254,7 @@
     <string name="provider_lang_settings">Bahasa ekstensi</string>
     <string name="app_layout">Tata Letak Aplikasi</string>
     <string name="preferred_media_settings">Preferensi media</string>
-    <string name="category_ui">Antarmuka pengguna</string>
+    <string name="category_ui">Tampilan &amp; UI</string>
     <string name="automatic">Otomatis</string>
     <string name="tv_layout">Tata letak TV</string>
     <string name="phone_layout">Tata letak Ponsel</string>
@@ -344,7 +344,7 @@
     <string name="live_singular">Siaran langsung</string>
     <string name="nsfw_singular">NSFW</string>
     <string name="example_password">password123</string>
-    <string name="category_providers">Penyedia</string>
+    <string name="category_providers">Sumber</string>
     <string name="pref_category_cache">Cache</string>
     <string name="pref_category_player_features">Fitur Pemutar</string>
     <string name="pref_category_subtitles">Bahasa</string>
@@ -484,7 +484,7 @@
     <string name="browser">Peramban</string>
     <string name="select_library">Pilih pustaka</string>
     <string name="empty_library_no_accounts_message">Yahh daftar pustaka kamu kosong :( \nMasuk ke akun pustaka atau tambah perlihatkan ke lokal pustaka kamu.</string>
-    <string name="library">Pustaka</string>
+    <string name="library">Koleksi</string>
     <string name="sort_by">Urutkan berdasarkan</string>
     <string name="sort">Urutkan</string>
     <string name="sort_rating_asc">Peringkat (Rendah ke Tinggi)</string>

@@ -17,4 +17,5 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@android:id/text1"
     style="@style/CheckLabel"
-    tools:text="hello" />
+    tools:text="hello"
+        android:minHeight="48dp" />
