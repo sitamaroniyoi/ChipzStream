@@ -5,8 +5,10 @@ on:
     branches: [ master ]
     paths-ignore:
       - '.github/scripts/**'
+      - '.github/workflows/provider-health.yml'
       - 'provider-health.json'
       - 'chipz-providers.json'
+      - '**.md'
 permissions:
   contents: write
 concurrency:
@@ -21,8 +23,15 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Read version
+        id: ver
+        run: |
+          VER=$(grep -m1 '^versionName' gradle/libs.versions.toml | sed -E 's/.*"([^"]+)".*/\1/')
+          test -n "$VER"
+          echo "name=$VER" >> "$GITHUB_OUTPUT"
       - name: Build release APK
-        run: ./gradlew :app:assembleStableRelease --console=plain
+        run: ./gradlew :app:assembleStableRelease --build-cache --parallel --console=plain
       - name: Sign APK
         env:
           KEYSTORE_BASE64: ${{ secrets.CHIPZ_KEYSTORE_BASE64 }}
@@ -30,23 +39,21 @@ jobs:
           KEY_ALIAS: ${{ secrets.CHIPZ_KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.CHIPZ_KEY_PASSWORD }}
         run: |
+          VER="${{ steps.ver.outputs.name }}"
           APK=$(ls app/build/outputs/apk/stable/release/*.apk | head -1)
           echo "unsigned: $APK"
           if [ -n "$KEYSTORE_BASE64" ]; then
             echo "$KEYSTORE_BASE64" | base64 -d > /tmp/chipz.keystore
             BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
-            $BT/apksigner sign --ks /tmp/chipz.keystore --ks-pass pass:$KEYSTORE_PASSWORD --ks-key-alias $KEY_ALIAS --key-pass pass:$KEY_PASSWORD --out ChipzStream-1.5.0.apk "$APK"
-            $BT/apksigner verify ChipzStream-1.5.0.apk
+            $BT/apksigner sign --ks /tmp/chipz.keystore --ks-pass pass:$KEYSTORE_PASSWORD --ks-key-alias $KEY_ALIAS --key-pass pass:$KEY_PASSWORD --out "ChipzStream-$VER.apk" "$APK"
+            $BT/apksigner verify "ChipzStream-$VER.apk"
           else
-            cp "$APK" ChipzStream-1.5.0-unsigned.apk
+            cp "$APK" "ChipzStream-$VER-unsigned.apk"
           fi
-      - uses: actions/upload-artifact@v4
-        with:
-          name: ChipzStream-APK
-          path: ChipzStream-1.5.0*.apk
       - name: Publish release
         if: github.ref == 'refs/heads/master'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release create v1.5.0 ChipzStream-1.5.0.apk --title "ChipzStream 1.5.0" --notes "ChipzStream 1.5.0" || gh release upload v1.5.0 ChipzStream-1.5.0.apk --clobber
+          VER="${{ steps.ver.outputs.name }}"
+          gh release create "v$VER" "ChipzStream-$VER.apk" --title "ChipzStream $VER" --notes "ChipzStream $VER" || gh release upload "v$VER" "ChipzStream-$VER.apk" --clobber
